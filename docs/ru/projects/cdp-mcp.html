@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cdp-mcp — Проекты</title>
+  <meta name="description" content="Единая агентная IDE-подложка (Cognitive Dev Platform) поверх Roslyn C#, F#, TypeScript, DAP-отладки, сборки, терминала и памяти." />
+  <link rel="alternate" hreflang="en" href="/projects/cdp-mcp.html" />
+  <link rel="alternate" hreflang="ru" href="/ru/projects/cdp-mcp.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>" />
+  <link rel="stylesheet" href="/assets/css/articles.css" />
+  <style>.prose table{width:100%;border-collapse:collapse;margin:1rem 0}.prose th,.prose td{border:1px solid #334155;padding:.55rem;text-align:left}.prose th{color:#f1f5f9;background:#1e293b}</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">К содержанию</a>
+  <nav aria-label="Основная навигация">
+    <div class="nav-inner">
+      <div class="logo"><a href="/ru/">Д<span>.</span>Каратаев</a></div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="/ru/#projects" aria-current="page">Проекты</a></li>
+          <li><a href="/ru/writing/">Тексты</a></li>
+        </ul>
+        <ul class="nav-lang" aria-label="Язык">
+          <li><a href="/projects/cdp-mcp.html" lang="en">EN</a></li>
+          <li class="nav-sep" aria-hidden="true">|</li>
+          <li><a href="/ru/projects/cdp-mcp.html" lang="ru" aria-current="page">RU</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="container">
+    <article class="article-wrap">
+      <p class="article-back"><a href="/ru/projects/">&larr; Все проекты</a></p>
+      <header class="article-header">
+        <h1>cdp-mcp</h1>
+        <p class="article-meta">Cognitive Dev Platform — устойчивая агентная IDE-подложка и MCP-фасад</p>
+        <p class="solutions-menu">
+<a href="/ru/projects/">Все</a> <a href="/ru/projects/dash-spec.html">dash-spec</a> <a href="/ru/projects/roslyn-mcp.html">RoslynMcp</a> <a href="/ru/projects/cdp-mcp.html" aria-current="page">cdp-mcp</a> <a href="/ru/projects/dotnet-debug-mcp.html">dotnet-debug-mcp</a> <a href="/ru/projects/dotnet-build-test-mcp.html">dotnet-build-test-mcp</a> <a href="/ru/projects/guiders-dotnet-platform.html">guiders-dotnet-platform</a> <a href="/ru/projects/cascade-ide.html">cascade-ide</a> <a href="/ru/projects/kb-public.html">kb-public</a>
+        </p>
+      </header>
+      <div class="prose">
+        <p><code>cdp-mcp</code> объединяет компиляторную семантику (C#, F#, TypeScript), буферы с семантическими якорями, сборку/тесты, DAP-отладчик (<code>netcoredbg</code>), IDE-терминал, гибридный индекс кода и память в один durable-сервис (<code>CdpService</code> + <code>CdpGatekeeper</code>).</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Возможность</th>
+        <th>Зачем нужна</th>
+        <th>Статус</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Фазовый каталог <code>catalog = f(phase, object, language)</code></td>
+        <td>Показывает агенту только релевантные инструменты текущей фазы (<code>recall → explore → clarify → act → verify → handoff</code>)</td>
+        <td>Shipped</td>
+        </tr>
+        <tr>
+        <td>Семантические буферы и якоря (C#, F#, XML)</td>
+        <td>Точечные правки по структуре AST без потери контекста и случайного затирания файла</td>
+        <td>Shipped</td>
+        </tr>
+        <tr>
+        <td>Durable <code>CdpService</code> + <code>CdpGatekeeper</code></td>
+        <td>Состояние сессии, открытые решения и терминалы переживают рестарты клиента и деплои на лету</td>
+        <td>Shipped</td>
+        </tr>
+        <tr>
+        <td>Встроенная DAP-отладка, <code>csx_run_plan</code> и <code>Bug Δradius gate</code></td>
+        <td>Проверка гипотез точками останова и изолированными worktree-песочницами вместо гадания по логам</td>
+        <td>Shipped</td>
+        </tr>
+        </tbody>
+        </table>
+
+        <p><strong>Репозиторий:</strong> <a href="https://github.com/AI-Guiders/cdp-mcp">https://github.com/AI-Guiders/cdp-mcp</a></p>
+      </div>
+    </article>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:dkarataev1990@gmail.com">Email</a>
+        <a href="https://t.me/Krawler">Telegram</a>
+        <a href="https://github.com/KarataevDmitry">GitHub</a>
+      </div>
+      <p>Дмитрий Каратаев &copy; 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>

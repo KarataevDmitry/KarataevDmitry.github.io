@@ -306,9 +306,7 @@
             <span class="accent">Разработчик ПО</span>
           </h1>
           <p class="lead">
-            Более 8 лет бэкенд-разработки на C#/.NET. Делаю open-source
-            <strong>MCP-серверы</strong>, которые дают ИИ-ассистентам доступ к
-            компиляторам, отладчикам и системам сборки &mdash; связь между ИИ и реальными инструментами разработчика.
+            Более 9 лет бэкенд-разработки на C#/.NET (также F#). Создаю декларативные платформы и DSL (<strong>DashSpec</strong>), единую агентную среду разработки <strong>CdpMcp</strong>, модульную платформу <strong>Guiders .NET Platform</strong> и серию <strong>MCP-серверов</strong>, дающих ИИ-ассистентам доступ к компиляторам, отладчикам и системам сборки.
           </p>
           <div class="hero-buttons">
             <a href="https://github.com/KarataevDmitry" class="btn btn-primary">
@@ -330,13 +328,13 @@
         <div class="about-grid">
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x2699;&#xFE0F;</div>
-            <h3>Бэкенд и архитектура</h3>
-            <p>Микросервисы, REST&nbsp;API, GraphQL, SOA. Полный цикл разработки: от монолита к DI, unit-тесты, Agile-процессы.</p>
+            <h3>Бэкенд, DSL и платформы</h3>
+            <p>Микросервисы, REST&nbsp;API, GraphQL, SOA, парсеры и DSL (DashSpec <code>.ds</code>). Полный цикл разработки: от монолита к DI, unit-тесты, Agile-процессы, 50+ NuGet-пакетов на C# и F#.</p>
           </div>
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x1F916;</div>
-            <h3>Инфраструктура агентов (MCP)</h3>
-            <p>Набор MCP-серверов: Roslyn, отладчик DAP, сборка/тесты, мультимодальные входы. Более 1,5 лет ежедневной работы с ИИ-ассистентами в коде.</p>
+            <h3>Инфраструктура агентов (CDP &amp; MCP)</h3>
+            <p>Единая платформа CdpMcp и набор MCP-серверов: Roslyn, F#, отладчик DAP, сборка/тесты, терминал, память и мультимодальные входы. Более 2 лет ежедневной работы с ИИ-ассистентами в коде.</p>
           </div>
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x1F4D6;</div>
@@ -351,9 +349,50 @@
     <section id="projects">
       <div class="container">
         <h2 class="section-title">Открытые проекты</h2>
-        <p class="section-subtitle">MCP-серверы &mdash; ИИ получает инструменты разработчика, а не только текст файлов. <a href="/ru/writing/why-these-projects-parity.html">Зачем эти проекты?</a></p>
+        <p class="section-subtitle">Платформы, DSL и MCP-серверы &mdash; ИИ получает инструменты разработчика, а не только текст файлов. <a href="/ru/writing/why-these-projects-parity.html">Зачем эти проекты?</a></p>
         <div class="projects-grid">
 
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F4CA;</div>
+              <h3><a href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></h3>
+            </div>
+            <p class="desc">Декларативная BI-платформа и DSL (<code>.ds</code>) для операционных дашбордов: текстовые спеки в Git &rarr; движок платформы &rarr; поверхности (<a href="https://github.com/AI-Guiders/dash-spec">Web Host</a>, <a href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec Studio</a>) с плагинными провайдерами БД.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">DSL</span>
+              <span class="tag">BI Platform</span>
+              <span class="tag">.NET 9</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F9E0;</div>
+              <h3><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp (CDP)</a></h3>
+            </div>
+            <p class="desc">Cognitive Dev Platform: единый агентный IDE-фасад и durable-сервис (<code>CdpService</code> + <code>CdpGatekeeper</code>) поверх Roslyn C#, F#, TypeScript, DAP-отладки, сборки, терминала и памяти с фазовым каталогом <code>f(phase, object, language)</code>.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">F#</span>
+              <span class="tag">Agent IDE</span>
+              <span class="tag">MCP</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F9E9;</div>
+              <h3><a href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders .NET Platform</a></h3>
+            </div>
+            <p class="desc">Линейка из 50+ модульных NuGet-пакетов (<code>AIGuiders.Platform.*</code>, <a href="https://github.com/AI-Guiders/guiders-core">guiders-core</a>) на C# и F#: <code>CommandPlane</code>, парсеры нотаций клавиш и аргументов, F# SSOT графа связей кода и шина событий кокпита.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">F#</span>
+              <span class="tag">NuGet</span>
+              <span class="tag">Architecture</span>
+            </div>
+          </div>
 
           <div class="project-card">
             <div class="card-header">
@@ -381,6 +420,7 @@
               <span class="tag">Memory</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F4D6;</div>
@@ -393,6 +433,7 @@
               <span class="tag">Агенты</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F50D;</div>
@@ -449,7 +490,6 @@
             </div>
           </div>
 
-
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F50E;</div>
@@ -476,6 +516,7 @@
               <span class="tag">Workflow</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F4DA;</div>
@@ -497,13 +538,13 @@
     <section id="experience">
       <div class="container">
         <h2 class="section-title">Опыт</h2>
-        <p class="section-subtitle">Более 8 лет бэкенд-разработки: энергетика, документооборот, корпоративные системы.</p>
+        <p class="section-subtitle">Более 9 лет бэкенд-разработки: энергетика, документооборот, корпоративные системы.</p>
         <div class="timeline">
 
           <div class="timeline-item current">
             <div class="timeline-date">Сен 2023 &mdash; сейчас</div>
-            <div class="timeline-title">Технический эксперт и инженер сопровождения</div>
-            <div class="timeline-company">NOVA Energies (Москва, удалённо)</div>
+            <div class="timeline-title">Эксперт по технической экспертизе и поддержке бэкенда</div>
+            <div class="timeline-company">System Solutions / NOVA Energies (Москва, удалённо)</div>
             <p class="timeline-desc">
               Системы управления инженерными данными для EPC digital twins. .NET&nbsp;9, ASP.NET Core, Blazor WASM, GraphQL (HotChocolate), SQL&nbsp;Server. Внедрение DI, unit-тестов, Agile и базы знаний команды.
             </p>

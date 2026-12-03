@@ -306,10 +306,7 @@
             <span class="accent">Software Engineer</span>
           </h1>
           <p class="lead">
-            8+ years of C#/.NET backend engineering. Building open-source
-            <strong>MCP servers</strong> that give AI assistants access to
-            compilers, debuggers, and build systems &mdash; bridging the gap
-            between AI and real developer tooling.
+            9+ years of C#/.NET backend engineering (plus F#). Creator of the <strong>DashSpec</strong> declarative BI platform &amp; DSL, the <strong>CdpMcp</strong> agent-IDE substrate, <strong>Guiders .NET Platform</strong>, and open-source <strong>MCP servers</strong> bridging AI assistants with real compiler, debugger, and build tooling.
           </p>
           <div class="hero-buttons">
             <a href="https://github.com/KarataevDmitry" class="btn btn-primary">
@@ -331,13 +328,13 @@
         <div class="about-grid">
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x2699;&#xFE0F;</div>
-            <h3>Backend &amp; Architecture</h3>
-            <p>Microservices, REST&nbsp;API, GraphQL, SOA. Full SDLC experience: from monolith decomposition to DI adoption, unit testing, and Agile process&nbsp;design.</p>
+            <h3>Backend, DSLs &amp; Platforms</h3>
+            <p>Microservices, REST&nbsp;API, GraphQL, SOA, parsers and DSLs (DashSpec <code>.ds</code>). Full SDLC experience: from monolith decomposition to DI adoption, unit testing, and 50+ NuGet packages in C# and F#.</p>
           </div>
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x1F916;</div>
-            <h3>Agent Infrastructure (MCP)</h3>
-            <p>A suite of Model Context Protocol servers giving AI assistants access to Roslyn, DAP debugger, build/test systems, and multimodal inputs. 1.5+ years of daily AI-assisted engineering.</p>
+            <h3>Agent Infrastructure (CDP &amp; MCP)</h3>
+            <p>Unified CdpMcp substrate and Model Context Protocol servers giving AI assistants access to Roslyn, F#, DAP debugger, build/test systems, terminal, memory, and multimodal inputs. 2+ years of daily AI-assisted engineering.</p>
           </div>
           <div class="about-card">
             <div class="icon" aria-hidden="true">&#x1F4D6;</div>
@@ -352,8 +349,50 @@
     <section id="projects">
       <div class="container">
         <h2 class="section-title">Open Source Projects</h2>
-        <p class="section-subtitle">MCP servers &mdash; giving AI assistants real developer tools, not just file text. <a href="/writing/why-these-projects-parity.html">Why these projects?</a></p>
+        <p class="section-subtitle">Platforms, DSLs &amp; MCP servers &mdash; giving AI assistants real developer tools, not just file text. <a href="/writing/why-these-projects-parity.html">Why these projects?</a></p>
         <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F4CA;</div>
+              <h3><a href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></h3>
+            </div>
+            <p class="desc">Declarative BI platform and DSL (<code>.ds</code>) for operational dashboards: plain-text specs in Git &rarr; platform engine &rarr; surfaces (<a href="https://github.com/AI-Guiders/dash-spec">Web Host</a>, <a href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec Studio</a>) with pluggable DB providers.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">DSL</span>
+              <span class="tag">BI Platform</span>
+              <span class="tag">.NET 9</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F9E0;</div>
+              <h3><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp (CDP)</a></h3>
+            </div>
+            <p class="desc">Cognitive Dev Platform: unified agent-IDE facade and durable service (<code>CdpService</code> + <code>CdpGatekeeper</code>) over Roslyn C#, F#, TypeScript, DAP debugging, build, terminal, and memory with phase routing <code>f(phase, object, language)</code>.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">F#</span>
+              <span class="tag">Agent IDE</span>
+              <span class="tag">MCP</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">&#x1F9E9;</div>
+              <h3><a href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders .NET Platform</a></h3>
+            </div>
+            <p class="desc">Suite of 50+ modular NuGet packages (<code>AIGuiders.Platform.*</code>, <a href="https://github.com/AI-Guiders/guiders-core">guiders-core</a>) in C# and F#: <code>CommandPlane</code>, keyboard and argument notation parsers, F# code-relation SSOT, and cockpit data bus.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">F#</span>
+              <span class="tag">NuGet</span>
+              <span class="tag">Architecture</span>
+            </div>
+          </div>
 
           <div class="project-card">
             <div class="card-header">
@@ -381,6 +420,7 @@
               <span class="tag">Memory</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F4D6;</div>
@@ -393,6 +433,7 @@
               <span class="tag">Agents</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F50D;</div>
@@ -440,7 +481,7 @@
               <div class="card-icon" aria-hidden="true">&#x1F4F7;</div>
               <h3><a href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-capture-mcp</a></h3>
             </div>
-            <p class="desc">Webcam &amp; screen capture, audio, burst sequences (<a href="https://github.com/AI-Guiders/webcam-capture-mcp">capture</a> + <a href="https://github.com/AI-Guiders/webcam-analysis-mcp">analysis</a>), Whisper transcription. Multimodal input for the assistant pipeline.</p>
+            <p class="desc">Webcam &amp; screen capture, audio recording, burst sequences (<a href="https://github.com/AI-Guiders/webcam-capture-mcp">capture</a> + <a href="https://github.com/AI-Guiders/webcam-analysis-mcp">analysis</a>), and Whisper transcription. Multimodal input for the assistant.</p>
             <div class="tags">
               <span class="tag">C#</span>
               <span class="tag">Multimodal</span>
@@ -454,7 +495,7 @@
               <div class="card-icon" aria-hidden="true">&#x1F50E;</div>
               <h3><a href="https://github.com/AI-Guiders/hybrid-codebase-index">hybrid-codebase-index</a></h3>
             </div>
-            <p class="desc">Hybrid full-text (and optional semantic) index over a workspace: MCP search, explain, verify identifiers — grounded retrieval instead of guessing symbols.</p>
+            <p class="desc">Hybrid codebase index (FTS and optional semantic): search, explain, verify identifiers — grounded in an index instead of guessing symbol names.</p>
             <div class="tags">
               <span class="tag">C#</span>
               <span class="tag">SQLite</span>
@@ -468,13 +509,14 @@
               <div class="card-icon" aria-hidden="true">&#x1F333;</div>
               <h3><a href="https://github.com/AI-Guiders/git-mcp">git-mcp</a></h3>
             </div>
-            <p class="desc">Git operations via MCP: status, diff, logical commits, preflight — the same repo hygiene an agent needs beside the compiler.</p>
+            <p class="desc">Git via MCP: status, diff, logical commits, preflight — the same repository hygiene an agent needs alongside the compiler.</p>
             <div class="tags">
               <span class="tag">Git</span>
               <span class="tag">MCP</span>
               <span class="tag">Workflow</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="card-header">
               <div class="card-icon" aria-hidden="true">&#x1F4DA;</div>
@@ -496,13 +538,13 @@
     <section id="experience">
       <div class="container">
         <h2 class="section-title">Experience</h2>
-        <p class="section-subtitle">8+ years of backend development across energy, document management, and enterprise systems.</p>
+        <p class="section-subtitle">9+ years of backend development across energy, document management, and enterprise systems.</p>
         <div class="timeline">
 
           <div class="timeline-item current">
             <div class="timeline-date">Sep 2023 &mdash; Present</div>
-            <div class="timeline-title">Technical Expert &amp; Support Engineer</div>
-            <div class="timeline-company">NOVA Energies (Moscow, remote)</div>
+            <div class="timeline-title">Technical Expertise &amp; Support Backend Expert</div>
+            <div class="timeline-company">System Solutions / NOVA Energies (Moscow, remote)</div>
             <p class="timeline-desc">
               Engineering data management systems for EPC digital twins. .NET&nbsp;9, ASP.NET Core, Blazor WASM, GraphQL (HotChocolate), SQL&nbsp;Server. Introduced DI, unit testing, Agile practices, and a team knowledge base.
             </p>

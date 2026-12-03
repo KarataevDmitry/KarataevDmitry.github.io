@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dash-spec — Projects</title>
+  <meta name="description" content="Declarative BI platform and DSL (.ds) for operational dashboards with pluggable database providers." />
+  <link rel="alternate" hreflang="en" href="/projects/dash-spec.html" />
+  <link rel="alternate" hreflang="ru" href="/ru/projects/dash-spec.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>" />
+  <link rel="stylesheet" href="/assets/css/articles.css" />
+  <style>.prose table{width:100%;border-collapse:collapse;margin:1rem 0}.prose th,.prose td{border:1px solid #334155;padding:.55rem;text-align:left}.prose th{color:#f1f5f9;background:#1e293b}</style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="logo"><a href="/">D<span>.</span>Karataev</a></div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="/#projects" aria-current="page">Projects</a></li>
+          <li><a href="/writing/">Writing</a></li>
+        </ul>
+        <ul class="nav-lang" aria-label="Language">
+          <li><a href="/projects/dash-spec.html" lang="en" aria-current="page">EN</a></li>
+          <li class="nav-sep" aria-hidden="true">|</li>
+          <li><a href="/ru/projects/dash-spec.html" lang="ru">RU</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="container">
+    <article class="article-wrap">
+      <p class="article-back"><a href="/projects/">&larr; All projects</a></p>
+      <header class="article-header">
+        <h1>dash-spec</h1>
+        <p class="article-meta">Declarative BI platform and domain-specific language (.ds) for operational dashboards</p>
+        <p class="solutions-menu">
+<a href="/projects/">All</a> <a href="/projects/dash-spec.html" aria-current="page">dash-spec</a> <a href="/projects/roslyn-mcp.html">RoslynMcp</a> <a href="/projects/cdp-mcp.html">cdp-mcp</a> <a href="/projects/dotnet-debug-mcp.html">dotnet-debug-mcp</a> <a href="/projects/dotnet-build-test-mcp.html">dotnet-build-test-mcp</a> <a href="/projects/guiders-dotnet-platform.html">guiders-dotnet-platform</a> <a href="/projects/cascade-ide.html">cascade-ide</a> <a href="/projects/kb-public.html">kb-public</a>
+        </p>
+      </header>
+      <div class="prose">
+        <p>DashSpec decouples declarative report specifications (<code>.ds</code> in Git), database-provider deployment manifests (TOML), and visual surfaces (<strong>Web Host</strong>, <strong><a href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec Studio</a></strong>) without coupling the platform core to a specific database engine.</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Capability</th>
+        <th>Why it matters</th>
+        <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Typed <code>.ds</code> modules (<code>host</code>, <code>catalog</code>, <code>dashboard</code>, <code>section</code>)</td>
+        <td>Dashboards, schemas, and cross-filters live and get reviewed as code in Git</td>
+        <td>Shipped (0.x)</td>
+        </tr>
+        <tr>
+        <td>DB-agnostic core + provider plugins (<code>DashSpec.Connector.SqlServer</code>, etc.)</td>
+        <td>Connect data sources via TOML deployment manifests without recompiling the core</td>
+        <td>Shipped</td>
+        </tr>
+        <tr>
+        <td>Declarative <code>bind</code> and cross-filtering</td>
+        <td>Deterministic query pipeline with row limits and parameter binding</td>
+        <td>Shipped</td>
+        </tr>
+        <tr>
+        <td>Platform / surface split (Web Host / DashSpec Studio)</td>
+        <td>One specification engine powers both the web viewer and the authoring studio</td>
+        <td>Active development</td>
+        </tr>
+        </tbody>
+        </table>
+
+        <p><strong>Repository:</strong> <a href="https://github.com/AI-Guiders/dash-spec">https://github.com/AI-Guiders/dash-spec</a></p>
+      </div>
+    </article>
+  </main>
+  <footer id="contact">
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:dkarataev1990@gmail.com">Email</a>
+        <a href="https://t.me/Krawler">Telegram</a>
+        <a href="https://github.com/KarataevDmitry">GitHub</a>
+      </div>
+      <p>Dmitry Karataev &copy; 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>

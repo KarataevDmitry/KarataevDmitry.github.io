@@ -2,17 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.12.1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>CV — Каратаев Дмитрий Александрович</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -23,7 +26,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="resume.css" />
 </head>
@@ -45,8 +47,9 @@ environment</a></li>
 <li><a href="#память-kb-слои-l0l3-и-домены"
 id="toc-память-kb-слои-l0l3-и-домены">Память KB: слои L0–L3 и
 домены</a></li>
-<li><a href="#открытые-проекты-mcp"
-id="toc-открытые-проекты-mcp">Открытые проекты (MCP)</a></li>
+<li><a href="#открытые-проекты-платформы-dsl-и-mcp"
+id="toc-открытые-проекты-платформы-dsl-и-mcp">Открытые проекты
+(платформы, DSL и MCP)</a></li>
 <li><a href="#дополнительно"
 id="toc-дополнительно">Дополнительно</a></li>
 </ul>
@@ -59,35 +62,43 @@ data-cites="Krawler">@Krawler</span></a> · <a
 href="https://github.com/KarataevDmitry">GitHub</a> · <a
 href="https://karataevdmitry.github.io">Сайт</a></p>
 <p><strong>Гражданство:</strong> Россия · <strong>Опыт в
-разработке:</strong> 8+ лет</p>
+разработке:</strong> 9+ лет</p>
 <p><strong>Формат:</strong> удалённая работа · полная / частичная /
 проектная занятость · <strong>Локации (удалённо):</strong> Канада,
 Минск, Норвегия, США · командировки не рассматриваю</p>
 <p><strong>Возможные форматы трудоустройства:</strong> трудовой договор,
 самозанятость, ГПХ</p>
 <h2 id="кратко">Кратко</h2>
-<p>Backend-разработчик на <strong>C# / .NET</strong> (8+ лет):
-микросервисы, REST API, SOA, GraphQL, инженерные и документооборотные
+<p>Backend-разработчик на <strong>C# / .NET</strong> (9+ лет, также
+<strong>F#</strong>): микросервисы, REST API, SOA, GraphQL,
+предметно-ориентированные языки (DSL), инженерные и документооборотные
 системы. Опыт полного цикла SDLC, рефакторинга и перевода монолитов к
 сервисной архитектуре, внедрения DI, unit-тестов, Agile-практик
 (DoR/DoD/AC), документации и баз знаний.</p>
-<p>Параллельно c основной работой строю <strong>инфраструктуру для
-AI-агентов</strong>: серия открытых <strong>MCP-серверов</strong> (Model
-Context Protocol), дающих ИИ-ассистентам доступ к компилятору,
-отладчику, системе сборки и мультимодальным вводам. Автор методологии
-<strong>agent-first-learn</strong> — практического руководства по
-продуктивной работе с AI.</p>
+<p>Параллельно с основной работой развиваю <strong>открытую экосистему
+инструментов разработки и BI-платформ</strong>: <strong><a
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>
+(декларативная BI-платформа и DSL <code>.ds</code> для операционных
+дашбордов), <strong><a
+href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp</a></strong>
+(Cognitive Dev Platform — агентная IDE-подложка с Roslyn, F#,
+DAP-отладчиком, сборкой и памятью), <strong><a
+href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders
+.NET Platform</a></strong> (50+ модульных NuGet-пакетов на C# и F#) и
+<strong><a href="https://github.com/AI-Guiders/cascade-ide">Cascade
+IDE</a></strong> (desktop IDE на .NET/Avalonia). Автор методологии
+<strong>agent-first-learn</strong>.</p>
 <p>Помимо кода: настройка процессов, работа с требованиями, техническая
 экспертиза, нетривиальная отладка (дампы памяти, анализ потоков,
 Reflection).</p>
-<p><strong>AI-assisted engineering:</strong> <strong>1.5+ года</strong>
-практического применения (Cursor IDE, MCP-серверы собственной
-разработки).</p>
+<p><strong>AI-assisted engineering:</strong> <strong>2+ года</strong>
+ежедневного практического применения и разработки собственной агентной
+инфраструктуры.</p>
 <h2 id="опыт-работы">Опыт работы</h2>
 <h3
-id="ооо-нова-энерджис-москва-эксперт-по-технической-экспертизе-и-поддержке">ООО
-«НОВА ЭНЕРДЖИС» (Москва) — эксперт по технической экспертизе и
-поддержке</h3>
+id="ооо-системные-решения-ооо-нова-энерджис-москва-эксперт-по-технической-экспертизе-и-поддержке-бэкенда">ООО
+«СИСТЕМНЫЕ РЕШЕНИЯ» / ООО «НОВА ЭНЕРДЖИС» (Москва) — эксперт по
+технической экспертизе и поддержке бэкенда</h3>
 <p><em>Сентябрь 2023 — настоящее время · удалённо</em></p>
 <p><strong>Энергетика</strong> · системы управления инженерными данными;
 по типу задач — <strong>сопоставимо с опытом контура Harvester и
@@ -449,25 +460,33 @@ Reflection</strong> и <strong>отключить несколькими стр�
 <p>Вычислительные машины, комплексы, системы и сети · неоконченное
 высшее</p>
 <h2 id="навыки">Навыки</h2>
-<p><strong>Языки и платформы:</strong> C# (8+ лет), .NET Framework
-2.0–4.8, .NET Core, .NET 9, ASP.NET Core, ASP.NET MVC, Blazor
-WebAssembly, Entity Framework / EF Core, ADO.NET, LINQ, SQL</p>
+<p><strong>Языки и платформы:</strong> C# (9+ лет), F#, .NET Framework
+2.0–4.8, .NET Core, .NET 8 / 9, ASP.NET Core, ASP.NET MVC, Blazor
+WebAssembly, Avalonia UI, Entity Framework / EF Core, ADO.NET, LINQ,
+SQL, TypeScript / Python (инструментарий и воркеры)</p>
 <p><strong>Архитектура и практики:</strong> микросервисы, SOA, REST API,
-GraphQL (HotChocolate), WCF, SOLID, Design Patterns, DDD (элементы),
-feature-based архитектура, Dependency Injection, unit / integration
-тестирование, Agile (DoR / DoD / AC), BPMN</p>
-<p><strong>Данные и интеграции:</strong> SQL Server, MongoDB, Dapper,
-RepoDb, Linq2db, RabbitMQ, CSV / XML / XSD пайплайны, SAP-интеграции</p>
-<p><strong>AI и инструментарий агентов:</strong> разработка MCP-серверов
-(Model Context Protocol), Roslyn API, Debug Adapter Protocol (DAP),
-Whisper-интеграция, prompt engineering, structured context management,
-AI safety guardrails</p>
+GraphQL (HotChocolate), разработка DSL и парсеров (DashSpec
+<code>.ds</code>, нотации команд и клавиш), плагинные архитектуры, WCF,
+SOLID, Design Patterns, DDD, feature-based архитектура, Dependency
+Injection, unit / integration тестирование, Agile (DoR / DoD / AC),
+BPMN</p>
+<p><strong>Данные и интеграции:</strong> SQL Server, SQLite (FTS5),
+MongoDB, Dapper, RepoDb, Linq2db, RabbitMQ, TOML / CSV / XML / XSD
+пайплайны, SAP-интеграции</p>
+<p><strong>AI и инструментарий агентов:</strong> архитектура агентных
+сред (Cognitive Dev Platform — <code>cdp-mcp</code>), разработка
+MCP-серверов (Model Context Protocol), Roslyn API, F# Compiler Service,
+Debug Adapter Protocol (DAP / <code>netcoredbg</code>), семантические
+буферы и якоря редактирования, гибридный индекс кодовой базы,
+Whisper-интеграция, structured context management, AI safety
+guardrails</p>
 <p><strong>Отладка и системный уровень:</strong> анализ дампов памяти,
 thread debugging, .NET Reflection, COM interop, TWAIN, фоновая обработка
 (Quartz.NET), реактивное программирование (Rx.NET / System.Reactive),
 MVVM</p>
-<p><strong>Инструменты:</strong> Git, GitHub, GitLab, Docker (базово),
-CI/CD, PowerShell, Cursor IDE, VS Code, Visual Studio</p>
+<p><strong>Инструменты:</strong> Git, GitHub Actions (Trusted Publishing
+NuGet, матричные релизы), GitLab, Docker, CI/CD, PowerShell, Cursor IDE,
+OpenCode, VS Code, Visual Studio</p>
 <p><strong>Языки:</strong> русский — родной; <strong>английский —
 B2</strong> (средне-продвинутый)</p>
 <h2 id="ai-assisted-engineering-environment">AI-assisted engineering
@@ -498,6 +517,36 @@ known pitfalls. Это снижает повторяемость вопросо�
 <li><strong>Повторное использование решений:</strong> шаблоны
 формулировок, структуры документов и переиспользуемые «строительные
 блоки», чтобы новые задачи решались быстрее и в едином стиле.</li>
+</ul>
+<p><strong>Открытый стек (GitHub)</strong></p>
+<ul>
+<li>Организация: <strong><a
+href="https://github.com/AI-Guiders">AI-Guiders</a></strong></li>
+<li><strong><a
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a> &amp; <a
+href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
+Studio</a></strong>: декларативная BI-платформа и DSL (<code>.ds</code>)
+для операционных дашбордов с плагинной архитектурой провайдеров БД.</li>
+<li><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp
+(Cognitive Dev Platform)</a></strong>: единая устойчивая агентная
+IDE-подложка (<code>CdpService</code> + <code>CdpGatekeeper</code>) с
+фазовым каталогом инструментов, семантическими буферами/якорями (C#, F#,
+TypeScript), DAP-отладкой, сборкой, терминалом и памятью.</li>
+<li><strong><a
+href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders
+.NET Platform</a> &amp; <a
+href="https://github.com/AI-Guiders/guiders-core">Guiders
+Core</a></strong>: 50+ модульных NuGet-пакетов
+(<code>AIGuiders.Platform.*</code>, <code>AIGuiders.*</code>) на C# и F#
+(CommandPlane, парсеры нотаций клавиш и аргументов, F# SSOT графа связей
+кода, шина событий кокпита).</li>
+<li><strong><a href="https://github.com/AI-Guiders/cascade-ide">Cascade
+IDE (CIDE)</a></strong>: agent-first desktop IDE на .NET/Avalonia с
+in-proc MCP и кокпит-моделью внимания (PFD/Forward/MFD).</li>
+<li><strong>Специализированные MCP-серверы</strong>: Roslyn,
+dotnet-debug (DAP), dotnet-build-test, Git MCP, hybrid-codebase-index,
+agent-notes-mcp, terminal-mcp, webcam capture+analysis
+(мультимодальность).</li>
 </ul>
 <p><strong>Выводы, к которым пришли в ходе совместной
 работы</strong></p>
@@ -560,18 +609,112 @@ flowchart TB
   L3 --> n1
   L3 --> n2
 </div>
-<h2 id="открытые-проекты-mcp">Открытые проекты (MCP)</h2>
-<p>Публичные репозитории на GitHub — серверы <strong>Model Context
-Protocol</strong> (MCP) для Cursor и совместимых сред: дают
-ИИ-ассистенту доступ к инструментам (сборка, отладка, семантика C# и
-т.д.), а не только к тексту файлов.</p>
+<h2 id="открытые-проекты-платформы-dsl-и-mcp">Открытые проекты
+(платформы, DSL и MCP)</h2>
+<p>Публичные репозитории на GitHub (организация <strong><a
+href="https://github.com/AI-Guiders">AI-Guiders</a></strong>) —
+декларативная BI-платформа <strong>DashSpec</strong>, агентная
+IDE-подложка <strong>CdpMcp</strong>, линейка библиотек <strong>Guiders
+.NET Platform</strong> и специализированные серверы <strong>Model
+Context Protocol</strong> (MCP), дающие ИИ-ассистенту доступ к
+компилятору, отладчику и сборке, а не только к тексту файлов.</p>
 <p>Схема карточек (Purpose / Motivation / Vision и подсказки для
 агента): <a
-href="open-projects/README.md">open-projects/README.md</a>.</p>
+href="src/open-projects/README.md">src/open-projects/README.md</a>.</p>
 <ul>
 <li><p><strong><a
-href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong>
-— MCP поверх Roslyn: диагностики, quick fixes, переход к определению,
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
+декларативная BI-платформа и предметно-ориентированный язык
+(<code>.ds</code>) для операционных дашбордов: текстовые спецификации в
+Git → движок платформы → поверхности отображения (<strong>Web
+Host</strong>, <strong><a
+href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
+Studio</a></strong>). <strong>Зачем:</strong> хранить и ревьюить
+дашборды, кросс-фильтры, схемы и каталоги отчётов как типизированный код
+в Git без привязки ядра к конкретной СУБД.</p>
+<ul>
+<li><strong>Purpose:</strong> разделить декларативную спецификацию
+отчёта (<code>.ds</code>), манифест развёртывания/провайдеров БД (TOML)
+и визуальные поверхности (Web Viewer и desktop/web Studio).</li>
+<li><strong>Motivation:</strong> уйти от хрупких проприетарных BI-файлов
+и жёсткой привязки к одной СУБД в ядре; обеспечить строгую валидацию,
+предсказуемый пайплайн запросов и версионирование в Git.</li>
+<li><strong>Vision:</strong> модульная архитектура
+(<code>module host</code>, <code>catalog</code>, <code>dashboard</code>,
+<code>section</code>) с подключаемыми коннекторами данных
+(<code>DashSpec.Connector.SqlServer</code> и др.) и плагинами
+визуализации.</li>
+<li><strong>Scope:</strong> парсер и компилятор <code>.ds</code>, ядро
+исполнения запросов и кросс-фильтрации, плагинная модель провайдеров,
+Web Host и Studio.</li>
+<li><strong>Non-goals:</strong> монолитный комбайн, зашивающий
+конкретную БД или вендорский UI внутрь ядра компилятора
+спецификаций.</li>
+</ul></li>
+<li><p><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp
+(Cognitive Dev Platform)</a></strong> — единый агентный IDE-фасад и
+durable-сервис (<code>CdpService</code> + <code>CdpGatekeeper</code>),
+объединяющий семантику кода (Roslyn C#, F#, TypeScript), буферы с
+семантическими якорями, сборку/тесты, DAP-отладку
+(<code>netcoredbg</code>), IDE-терминал (<code>cdp_shell_*</code> +
+<code>terminal-mcp</code>), память/знания и гибридный индекс кодовой
+базы. <strong>Зачем:</strong> дать ИИ-ассистенту устойчивую среду уровня
+IDE с фазовой маршрутизацией инструментов
+<code>catalog = f(phase, object, language)</code>.</p>
+<ul>
+<li><strong>Purpose:</strong> объединить разрозненные MCP-серверы
+(компилятор, отладчик, сборку, Git, терминал, память) в единую
+устойчивую платформу, переживающую перезапуски клиента и обновления на
+лету.</li>
+<li><strong>Motivation:</strong> исключить рассогласование состояния
+между отдельными процессами анализа, сборки и редактирования; сократить
+шум в списке инструментов за счёт фазового каталога
+(<code>recall → explore → clarify → act → verify → handoff</code>).</li>
+<li><strong>Vision:</strong> агентная подложка разработки с
+семантическими буферами, песочницами <code>csx_run_plan</code> на базе
+git-worktree, контролем радиуса отладки (<code>Bug Δradius gate</code>)
+и межагентной координацией.</li>
+<li><strong>Scope:</strong> C#, F#, TypeScript; Roslyn/LSP-навигация,
+якоря редактирования, сборка, тесты, DAP-отладка, терминал, память и
+Git.</li>
+<li><strong>Non-goals:</strong> неконтролируемая генерация текста в
+обход проверки компилятором и тестами.</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders
+.NET Platform (<code>guiders-dotnet-platform</code> &amp;
+<code>guiders-core</code>)</a></strong> — модульная линейка из 50+
+NuGet-пакетов (<code>AIGuiders.Platform.*</code> и
+<code>AIGuiders.*</code>) на <strong>C# и F#</strong>, задающая общие
+контракты, командную плоскость (<code>CommandPlane</code>), парсеры
+нотаций (<code>Notations</code>), граф семантических связей кода
+(<code>LanguageIntelligence.Relations</code>) и шину данных кокпита
+(<code>Cockpit.DataBus</code>). <strong>Зачем:</strong> переиспользовать
+единое ядро маршрутизации команд, горячих клавиш, аргументов и проекций
+агентов между всеми продуктами экосистемы (CDP, Cascade IDE, Agent
+Forge).</p>
+<ul>
+<li><strong>Purpose:</strong> вынести сквозную механику платформы
+(каталоги команд JSON/TOML/XML, парсеры клавиатурных нотаций
+Vim/Neovim/Emacs/KeyGesture, шину событий и F#-модели связей кода) в
+версионируемые NuGet-пакеты.</li>
+<li><strong>Motivation:</strong> устранить дублирование
+инфраструктурного кода между desktop IDE, MCP-серверами и
+CLI-инструментами; зафиксировать чистые доменные модели и промежуточные
+представления (IR) на C# и F#.</li>
+<li><strong>Vision:</strong> федеративная платформа с автоматической
+проверкой совместимости и публикацией пакетов на NuGet.org через Trusted
+Publishing.</li>
+<li><strong>Scope:</strong> <code>Modeling</code>,
+<code>IntermediateRepresentation</code>, <code>Notations</code>
+(Keyboard, Argument, Command), <code>Execution.CommandPlane</code>,
+<code>LanguageIntelligence</code>, <code>Cockpit.DataBus</code>.</li>
+<li><strong>Non-goals:</strong> смешивание платформенных контрактов с
+прикладным UI конкретных продуктов.</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong> —
+MCP поверх Roslyn: диагностики, quick fixes, переход к определению,
 поиск вхождений, переименование, структура solution.
 <strong>Зачем:</strong> чтобы ассистент опирался на семантику C# и
 предлагал правки согласованно с компилятором.</p>
@@ -639,7 +782,9 @@ MCP); пошаговая отладка (это dotnet-debug-mcp).</li>
 проверку «как компилятор» там, где уже есть Roslyn.</li>
 </ul></li>
 <li><p><strong><a
-href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-mcp</a></strong>
+href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-capture-mcp</a></strong>
++ <strong><a
+href="https://github.com/AI-Guiders/webcam-analysis-mcp">webcam-analysis-mcp</a></strong>
 — захват веб-камеры и аудио, анализ и транскрипция (Whisper).
 <strong>Зачем:</strong> мультимодальные сценарии (голос/видео) в цепочке
 с ассистентом.</p>

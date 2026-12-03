@@ -2,17 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.12.1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Resume — Dmitry Karataev</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -23,7 +26,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="resume.css" />
 </head>
@@ -40,8 +42,9 @@ Kolomenskaya metro</p>
 experience</a></li>
 <li><a href="#education" id="toc-education">Education</a></li>
 <li><a href="#skills" id="toc-skills">Skills</a></li>
-<li><a href="#open-source-projects-mcp"
-id="toc-open-source-projects-mcp">Open-source projects (MCP)</a></li>
+<li><a href="#open-source-projects-platforms-dsl-mcp"
+id="toc-open-source-projects-platforms-dsl-mcp">Open-source projects
+(platforms, DSL &amp; MCP)</a></li>
 <li><a href="#additional-information"
 id="toc-additional-information">Additional information</a></li>
 </ul>
@@ -54,32 +57,41 @@ data-cites="Krawler">@Krawler</span></a> · <a
 href="https://github.com/KarataevDmitry">GitHub</a> · <a
 href="https://karataevdmitry.github.io">Website</a></p>
 <p><strong>Citizenship:</strong> Russia · <strong>Experience in software
-development:</strong> 8+ years</p>
+development:</strong> 9+ years</p>
 <p><strong>Format:</strong> remote work · full-time / part-time /
 project-based · <strong>Remote locations:</strong> Canada, Minsk,
 Norway, USA · business travel not considered</p>
 <p><strong>Possible employment arrangements:</strong> employment
 contract, self-employment, contract work</p>
 <h2 id="summary">Summary</h2>
-<p>Backend developer in <strong>C# / .NET</strong> (8+ years):
-microservices, REST API, SOA, GraphQL, engineering and
-document-management systems. Full SDLC experience, refactoring and
-moving monoliths toward service architecture, introducing DI, unit
-tests, Agile practices (DoR/DoD/AC), documentation, and team knowledge
-bases.</p>
-<p>Alongside my main job I build <strong>infrastructure for AI
-agents</strong>: a series of open-source <strong>MCP servers</strong>
-(Model Context Protocol) that give AI assistants access to the compiler,
-debugger, build system, and multimodal inputs. Author of
-<strong>agent-first-learn</strong> — a practical guide to productive
-work with AI.</p>
+<p>Backend developer in <strong>C# / .NET</strong> (9+ years, also
+<strong>F#</strong>): microservices, REST API, SOA, GraphQL,
+domain-specific languages (DSLs), engineering and document-management
+systems. Full SDLC experience, refactoring and moving monoliths toward
+service architecture, introducing DI, unit tests, Agile practices
+(DoR/DoD/AC), documentation, and team knowledge bases.</p>
+<p>Alongside my main job I build an <strong>open-source ecosystem of
+developer tooling and BI platforms</strong>: <strong><a
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>
+(declarative BI platform and <code>.ds</code> DSL for operational
+dashboards), <strong><a
+href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp</a></strong>
+(Cognitive Dev Platform — unified agent-IDE substrate with Roslyn, F#,
+DAP debugger, build, and memory), <strong><a
+href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders
+.NET Platform</a></strong> (50+ modular NuGet packages in C# and F#),
+and <strong><a href="https://github.com/AI-Guiders/cascade-ide">Cascade
+IDE</a></strong> (desktop IDE on .NET/Avalonia). Author of
+<strong>agent-first-learn</strong>.</p>
 <p>Beyond coding: process setup, requirements work, technical expertise,
 non-trivial debugging (memory dumps, thread analysis, Reflection).</p>
-<p><strong>AI-assisted engineering:</strong> <strong>1.5+ years</strong>
-of daily practice (Cursor IDE, MCP servers of my own design).</p>
+<p><strong>AI-assisted engineering:</strong> <strong>2+ years</strong>
+of daily practice and building custom agent infrastructure.</p>
 <h2 id="work-experience">Work experience</h2>
-<h3 id="nova-energies-llc-moscow-technical-expert-support-engineer">NOVA
-Energies LLC (Moscow) — Technical Expert &amp; Support Engineer</h3>
+<h3
+id="system-solutions-llc-nova-energies-llc-moscow-technical-expertise-support-backend-expert">System
+Solutions LLC / NOVA Energies LLC (Moscow) — Technical Expertise &amp;
+Support Backend Expert</h3>
 <p><em>September 2023 — present · remote</em></p>
 <p><strong>Energy sector</strong> · engineering data management systems;
 by task shape — <strong>comparable to Harvester and a corporate EDW web
@@ -402,38 +414,133 @@ Science — until 2013</h3>
 <p>Computers, complexes, systems and networks · incomplete higher
 education</p>
 <h2 id="skills">Skills</h2>
-<p><strong>Languages and platforms:</strong> C# (8+ years), .NET
-Framework 2.0–4.8, .NET Core, .NET 9, ASP.NET Core, ASP.NET MVC, Blazor
-WebAssembly, Entity Framework / EF Core, ADO.NET, LINQ, SQL</p>
+<p><strong>Languages and platforms:</strong> C# (9+ years), F#, .NET
+Framework 2.0–4.8, .NET Core, .NET 8 / 9, ASP.NET Core, ASP.NET MVC,
+Blazor WebAssembly, Avalonia UI, Entity Framework / EF Core, ADO.NET,
+LINQ, SQL, TypeScript / Python (tooling and workers)</p>
 <p><strong>Architecture and practices:</strong> microservices, SOA, REST
-API, GraphQL (HotChocolate), WCF, SOLID, design patterns, DDD
-(elements), feature-based architecture, dependency injection, unit /
-integration testing, Agile (DoR / DoD / AC), BPMN</p>
-<p><strong>Data and integrations:</strong> SQL Server, MongoDB, Dapper,
-RepoDb, Linq2db, RabbitMQ, CSV / XML / XSD pipelines, SAP
-integrations</p>
-<p><strong>AI and agent tooling:</strong> MCP server development (Model
-Context Protocol), Roslyn API, Debug Adapter Protocol (DAP), Whisper
-integration, prompt engineering, structured context management, AI
-safety guardrails</p>
+API, GraphQL (HotChocolate), DSL and parser design (DashSpec
+<code>.ds</code>, command and keyboard notations), plugin architectures,
+WCF, SOLID, design patterns, DDD, feature-based architecture, dependency
+injection, unit / integration testing, Agile (DoR / DoD / AC), BPMN</p>
+<p><strong>Data and integrations:</strong> SQL Server, SQLite (FTS5),
+MongoDB, Dapper, RepoDb, Linq2db, RabbitMQ, TOML / CSV / XML / XSD
+pipelines, SAP integrations</p>
+<p><strong>AI and agent tooling:</strong> agent-IDE substrate
+architecture (Cognitive Dev Platform — <code>cdp-mcp</code>), MCP server
+development (Model Context Protocol), Roslyn API, F# Compiler Service,
+Debug Adapter Protocol (DAP / <code>netcoredbg</code>), semantic buffers
+and edit anchors, hybrid codebase indexing, Whisper integration,
+structured context management, AI safety guardrails</p>
 <p><strong>Debugging and systems:</strong> memory dump analysis, thread
 debugging, .NET Reflection, COM interop, TWAIN, background processing
 (Quartz.NET), reactive programming (Rx.NET / System.Reactive), MVVM</p>
-<p><strong>Tools:</strong> Git, GitHub, GitLab, Docker (basics), CI/CD,
-PowerShell, Cursor IDE, VS Code, Visual Studio</p>
+<p><strong>Tools:</strong> Git, GitHub Actions (NuGet Trusted
+Publishing, matrix releases), GitLab, Docker, CI/CD, PowerShell, Cursor
+IDE, OpenCode, VS Code, Visual Studio</p>
 <p><strong>Languages:</strong> Russian — native; <strong>English —
 B2</strong> (upper intermediate)</p>
-<h2 id="open-source-projects-mcp">Open-source projects (MCP)</h2>
-<p>Public GitHub repositories — <strong>Model Context Protocol</strong>
-servers for Cursor and compatible environments: they give the AI
-assistant access to tools (build, debug, C# semantics, etc.), not just
-file text.</p>
+<h2 id="open-source-projects-platforms-dsl-mcp">Open-source projects
+(platforms, DSL &amp; MCP)</h2>
+<p>Public GitHub repositories (<strong><a
+href="https://github.com/AI-Guiders">AI-Guiders</a></strong>
+organization) — the <strong>DashSpec</strong> declarative BI platform,
+<strong>CdpMcp</strong> agent-IDE substrate, <strong>Guiders .NET
+Platform</strong> libraries, and specialized <strong>Model Context
+Protocol</strong> (MCP) servers that give AI assistants access to
+compiler semantics, debugging, and build tooling rather than raw file
+text alone.</p>
 <p>Card schema (Purpose / Motivation / Vision and agent hints): <a
-href="open-projects/README.md">open-projects/README.md</a>.</p>
+href="src-en/open-projects/README.md">src-en/open-projects/README.md</a>.</p>
 <ul>
 <li><p><strong><a
-href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong>
-— MCP over Roslyn: diagnostics, quick fixes, go-to-definition, find
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
+declarative BI platform and domain-specific language (<code>.ds</code>)
+for operational dashboards: plain-text specs in Git → platform engine →
+presentation surfaces (<strong>Web Host</strong>, <strong><a
+href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
+Studio</a></strong>). <strong>Why:</strong> author, review, and version
+dashboards, cross-filters, schemas, and report catalogs as typed code in
+Git without coupling the core engine to a specific database.</p>
+<ul>
+<li><strong>Purpose:</strong> decouple the declarative report
+specification (<code>.ds</code>), the deployment/database-provider
+manifest (TOML), and the rendering surfaces (Web Viewer and
+Studio).</li>
+<li><strong>Motivation:</strong> replace fragile binary BI blobs and
+database lock-in with static validation, a deterministic query pipeline,
+and clean Git diffs.</li>
+<li><strong>Vision:</strong> modular <code>.ds</code> architecture
+(<code>module host</code>, <code>catalog</code>, <code>dashboard</code>,
+<code>section</code>) with pluggable data connectors
+(<code>DashSpec.Connector.SqlServer</code>, etc.) and visualization
+bundles.</li>
+<li><strong>Scope:</strong> <code>.ds</code> parser and compiler, query
+execution and cross-filtering engine, provider plugin contracts, Web
+Host, and Studio.</li>
+<li><strong>Non-goals:</strong> a monolithic BI suite that hardcodes
+database drivers or UI chrome into the specification core.</li>
+</ul></li>
+<li><p><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp
+(Cognitive Dev Platform)</a></strong> — unified agent-IDE MCP facade and
+durable service (<code>CdpService</code> + <code>CdpGatekeeper</code>)
+combining code semantics (Roslyn C#, F#, TypeScript), semantic-anchor
+buffers, build/test execution, DAP debugging (<code>netcoredbg</code>),
+IDE terminal (<code>cdp_shell_*</code> + <code>terminal-mcp</code>),
+knowledge/memory, and hybrid codebase indexing. <strong>Why:</strong>
+provide AI assistants with a resilient IDE-grade substrate and
+phase-routed tool catalog
+<code>catalog = f(phase, object, language)</code>.</p>
+<ul>
+<li><strong>Purpose:</strong> consolidate standalone MCP servers
+(compiler, debugger, build, Git, terminal, memory) into a single durable
+service that survives client restarts and hot deployments.</li>
+<li><strong>Motivation:</strong> eliminate state drift across separate
+analysis, build, and editing processes; reduce tool-list noise through
+phase routing
+(<code>recall → explore → clarify → act → verify → handoff</code>).</li>
+<li><strong>Vision:</strong> an agent development substrate featuring
+semantic buffers, git-worktree <code>csx_run_plan</code> sandboxes, a
+formal debugging radius gate (<code>Bug Δradius gate</code>), and
+multi-agent coordination.</li>
+<li><strong>Scope:</strong> C#, F#, TypeScript; Roslyn/LSP navigation,
+anchor-based editing, build, test, DAP debugging, terminal, memory, and
+Git.</li>
+<li><strong>Non-goals:</strong> unverified text generation bypassing
+compiler diagnostics and tests.</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders
+.NET Platform (<code>guiders-dotnet-platform</code> &amp;
+<code>guiders-core</code>)</a></strong> — modular suite of 50+ NuGet
+packages (<code>AIGuiders.Platform.*</code> and
+<code>AIGuiders.*</code>) in <strong>C# and F#</strong> providing shared
+contracts, command routing (<code>CommandPlane</code>), notation parsers
+(<code>Notations</code>), semantic code-relation models
+(<code>LanguageIntelligence.Relations</code>), and the cockpit data bus
+(<code>Cockpit.DataBus</code>). <strong>Why:</strong> share a unified
+command, keybinding, argument-parsing, and agent-projection kernel
+across the entire ecosystem (CDP, Cascade IDE, Agent Forge).</p>
+<ul>
+<li><strong>Purpose:</strong> extract cross-cutting platform mechanics
+(JSON/TOML/XML command catalogs, Vim/Neovim/Emacs/KeyGesture notation
+parsers, event bus, and F# code-relation SSOT models) into versioned
+NuGet packages.</li>
+<li><strong>Motivation:</strong> eliminate infrastructure duplication
+across desktop IDE, MCP servers, and CLI tools; enforce clean domain
+models and intermediate representations (IR) in C# and F#.</li>
+<li><strong>Vision:</strong> a federated platform with automated
+conformance checks and NuGet.org Trusted Publishing.</li>
+<li><strong>Scope:</strong> <code>Modeling</code>,
+<code>IntermediateRepresentation</code>, <code>Notations</code>
+(Keyboard, Argument, Command), <code>Execution.CommandPlane</code>,
+<code>LanguageIntelligence</code>, <code>Cockpit.DataBus</code>.</li>
+<li><strong>Non-goals:</strong> coupling platform contracts to
+product-specific UI frameworks.</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong> —
+MCP over Roslyn: diagnostics, quick fixes, go-to-definition, find
 usages, rename, solution structure. <strong>Why:</strong> so the
 assistant relies on C# semantics and suggests edits consistent with the
 compiler.</p>
@@ -498,7 +605,9 @@ large <code>raw_output</code> only when explicitly needed; do not
 duplicate compiler checks where Roslyn already applies.</li>
 </ul></li>
 <li><p><strong><a
-href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-mcp</a></strong>
+href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-capture-mcp</a></strong>
++ <strong><a
+href="https://github.com/AI-Guiders/webcam-analysis-mcp">webcam-analysis-mcp</a></strong>
 — webcam and audio capture, analysis, and transcription (Whisper).
 <strong>Why:</strong> multimodal scenarios (voice/video) in the
 assistant pipeline.</p>
