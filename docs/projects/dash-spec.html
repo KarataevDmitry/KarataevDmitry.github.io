@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>dash-spec — Projects</title>
-  <meta name="description" content="Declarative BI platform and DSL (.ds) for operational dashboards with pluggable database providers." />
+  <meta name="description" content="Declarative BI platform and DSL (.ds) on .NET 11 (C# 15 / F# 11) for operational dashboards with pluggable DB providers and Studio plugin." />
   <link rel="alternate" hreflang="en" href="/projects/dash-spec.html" />
   <link rel="alternate" hreflang="ru" href="/ru/projects/dash-spec.html" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>" />
@@ -34,13 +34,13 @@
       <p class="article-back"><a href="/projects/">&larr; All projects</a></p>
       <header class="article-header">
         <h1>dash-spec</h1>
-        <p class="article-meta">Declarative BI platform and domain-specific language (.ds) for operational dashboards</p>
+        <p class="article-meta">Declarative BI platform and domain-specific language (.ds) on .NET 11 (C# 15 / F# 11)</p>
         <p class="solutions-menu">
 <a href="/projects/">All</a> <a href="/projects/dash-spec.html" aria-current="page">dash-spec</a> <a href="/projects/roslyn-mcp.html">RoslynMcp</a> <a href="/projects/cdp-mcp.html">cdp-mcp</a> <a href="/projects/dotnet-debug-mcp.html">dotnet-debug-mcp</a> <a href="/projects/dotnet-build-test-mcp.html">dotnet-build-test-mcp</a> <a href="/projects/guiders-dotnet-platform.html">guiders-dotnet-platform</a> <a href="/projects/cascade-ide.html">cascade-ide</a> <a href="/projects/kb-public.html">kb-public</a>
         </p>
       </header>
       <div class="prose">
-        <p>DashSpec decouples declarative report specifications (<code>.ds</code> in Git), database-provider deployment manifests (TOML), and visual surfaces (<strong>Web Host</strong>, <strong><a href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec Studio</a></strong>) without coupling the platform core to a specific database engine.</p>
+        <p>DashSpec decouples declarative report specifications (<code>.ds</code> in Git), database-provider deployment manifests (TOML), and modular plugins (<code>DashSpec.Plugin.Studio</code>, <code>DashSpec.Plugin.Commands</code>, <code>DashSpec.Plugin.Export</code>, <code>ECharts</code> / <code>Radzen</code> / <code>SelfMade</code> visualization stacks) without coupling the platform core to a specific database engine.</p>
         <table>
         <thead>
         <tr>
@@ -51,9 +51,9 @@
         </thead>
         <tbody>
         <tr>
-        <td>Typed <code>.ds</code> modules (<code>host</code>, <code>catalog</code>, <code>dashboard</code>, <code>section</code>)</td>
-        <td>Dashboards, schemas, and cross-filters live and get reviewed as code in Git</td>
-        <td>Shipped (0.x)</td>
+        <td>Typed <code>.ds</code> modules + F# 11 parser (<code>DashSpec.Modeling.Parse</code>) &amp; LSP (<code>DashSpec.LanguageServer</code>)</td>
+        <td>Dashboards, schemas, and cross-filters live, validate, and get reviewed as code in Git</td>
+        <td>Shipped (0.5)</td>
         </tr>
         <tr>
         <td>DB-agnostic core + provider plugins (<code>DashSpec.Connector.SqlServer</code>, etc.)</td>
@@ -66,9 +66,9 @@
         <td>Shipped</td>
         </tr>
         <tr>
-        <td>Platform / surface split (Web Host / DashSpec Studio)</td>
-        <td>One specification engine powers both the web viewer and the authoring studio</td>
-        <td>Active development</td>
+        <td>Pluggable surface &amp; authoring architecture (<code>DashSpec.Plugin.Studio</code>, <code>Commands</code>, <code>Export</code>, <code>ECharts</code>/<code>Radzen</code>)</td>
+        <td>Specification authoring, command plane, and visualization stacks mount as plugins on top of the core host</td>
+        <td>Shipped</td>
         </tr>
         </tbody>
         </table>

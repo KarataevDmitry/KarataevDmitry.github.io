@@ -480,11 +480,11 @@ reusable building blocks so new tasks are faster and consistent.</li>
 <li>Organization: <strong><a
 href="https://github.com/AI-Guiders">AI-Guiders</a></strong></li>
 <li><strong><a
-href="https://github.com/AI-Guiders/dash-spec">DashSpec</a> &amp; <a
-href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
-Studio</a></strong>: declarative BI platform and <code>.ds</code> DSL
-for operational dashboards with a pluggable database-provider
-architecture.</li>
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>:
+declarative BI platform and <code>.ds</code> DSL on .NET 11 (C# 15 / F#
+11) for operational dashboards with a pluggable architecture for DB
+providers, visualization stacks, and the
+<code>DashSpec.Plugin.Studio</code> authoring plugin.</li>
 <li><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp
 (Cognitive Dev Platform)</a></strong>: unified durable agent-IDE
 substrate (<code>CdpService</code> + <code>CdpGatekeeper</code>) with
@@ -581,28 +581,37 @@ href="src-en/open-projects/README.md">src-en/open-projects/README.md</a>.</p>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
 declarative BI platform and domain-specific language (<code>.ds</code>)
-for operational dashboards: plain-text specs in Git → platform engine →
-presentation surfaces (<strong>Web Host</strong>, <strong><a
-href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
-Studio</a></strong>). <strong>Why:</strong> author, review, and version
-dashboards, cross-filters, schemas, and report catalogs as typed code in
-Git without coupling the core engine to a specific database.</p>
+on <strong>.NET 11 (C# 15 / F# 11)</strong> for operational dashboards:
+plain-text specs in Git → F# parser and compiler
+(<code>DashSpec.Modeling.Parse</code>,
+<code>DashSpec.Execution.Compilation</code>) → presentation surfaces
+(<code>DashSpec.Host</code>, <code>DashSpec.Surface.Blazor</code>,
+<code>DashSpec.LanguageServer</code> LSP) and modular plugins
+(<code>DashSpec.Plugin.Studio</code>,
+<code>DashSpec.Plugin.Commands</code>,
+<code>DashSpec.Plugin.Export</code>, <code>ECharts</code> /
+<code>Radzen</code> / <code>SelfMade</code> visualization stacks).
+<strong>Why:</strong> author, review, and version dashboards,
+cross-filters, schemas, and report catalogs as typed code in Git without
+coupling the core engine to a specific database.</p>
 <ul>
 <li><strong>Purpose:</strong> decouple the declarative report
 specification (<code>.ds</code>), the deployment/database-provider
-manifest (TOML), and the rendering surfaces (Web Viewer and
-Studio).</li>
+manifest (TOML), and the rendering/authoring plugins
+(<code>DashSpec.Plugin.Studio</code>, etc.).</li>
 <li><strong>Motivation:</strong> replace fragile binary BI blobs and
 database lock-in with static validation, a deterministic query pipeline,
 and clean Git diffs.</li>
 <li><strong>Vision:</strong> modular <code>.ds</code> architecture
 (<code>module host</code>, <code>catalog</code>, <code>dashboard</code>,
-<code>section</code>) with pluggable data connectors
-(<code>DashSpec.Connector.SqlServer</code>, etc.) and visualization
-bundles.</li>
-<li><strong>Scope:</strong> <code>.ds</code> parser and compiler, query
-execution and cross-filtering engine, provider plugin contracts, Web
-Host, and Studio.</li>
+<code>section</code>) with an F# parsing kernel, dedicated Language
+Server, pluggable data connectors
+(<code>DashSpec.Connector.SqlServer</code>, etc.), command-plane
+plugins, and the in-host <code>DashSpec.Plugin.Studio</code> authoring
+plugin.</li>
+<li><strong>Scope:</strong> F# <code>.ds</code> domain model and parser,
+compiler and query/cross-filtering runtime, LSP server, provider/viz
+plugin contracts, and Studio plugin.</li>
 <li><strong>Non-goals:</strong> a monolithic BI suite that hardcodes
 database drivers or UI chrome into the specification core.</li>
 </ul></li>

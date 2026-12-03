@@ -525,10 +525,11 @@ known pitfalls. Это снижает повторяемость вопросо�
 <li>Организация: <strong><a
 href="https://github.com/AI-Guiders">AI-Guiders</a></strong></li>
 <li><strong><a
-href="https://github.com/AI-Guiders/dash-spec">DashSpec</a> &amp; <a
-href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
-Studio</a></strong>: декларативная BI-платформа и DSL (<code>.ds</code>)
-для операционных дашбордов с плагинной архитектурой провайдеров БД.</li>
+href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>:
+декларативная BI-платформа и DSL (<code>.ds</code>) на .NET 11 (C# 15 /
+F# 11) для операционных дашбордов с плагинной архитектурой провайдеров
+БД, стеков визуализации и встроенным плагином авторинга
+<code>DashSpec.Plugin.Studio</code>.</li>
 <li><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp
 (Cognitive Dev Platform)</a></strong>: единая устойчивая агентная
 IDE-подложка (<code>CdpService</code> + <code>CdpGatekeeper</code>) с
@@ -627,28 +628,37 @@ href="src/open-projects/README.md">src/open-projects/README.md</a>.</p>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
 декларативная BI-платформа и предметно-ориентированный язык
-(<code>.ds</code>) для операционных дашбордов: текстовые спецификации в
-Git → движок платформы → поверхности отображения (<strong>Web
-Host</strong>, <strong><a
-href="https://github.com/AI-Guiders/dash-spec-studio">DashSpec
-Studio</a></strong>). <strong>Зачем:</strong> хранить и ревьюить
-дашборды, кросс-фильтры, схемы и каталоги отчётов как типизированный код
-в Git без привязки ядра к конкретной СУБД.</p>
+(<code>.ds</code>) на <strong>.NET 11 (C# 15 / F# 11)</strong> для
+операционных дашбордов: текстовые спецификации в Git → F#-парсер и
+компилятор (<code>DashSpec.Modeling.Parse</code>,
+<code>DashSpec.Execution.Compilation</code>) → поверхности отображения
+(<code>DashSpec.Host</code>, <code>DashSpec.Surface.Blazor</code>,
+LSP-сервер <code>DashSpec.LanguageServer</code>) и подключаемые плагины
+(<code>DashSpec.Plugin.Studio</code>,
+<code>DashSpec.Plugin.Commands</code>,
+<code>DashSpec.Plugin.Export</code>, стеки визуализации
+<code>ECharts</code> / <code>Radzen</code> / <code>SelfMade</code>).
+<strong>Зачем:</strong> хранить и ревьюить дашборды, кросс-фильтры,
+схемы и каталоги отчётов как типизированный код в Git без привязки ядра
+к конкретной СУБД.</p>
 <ul>
 <li><strong>Purpose:</strong> разделить декларативную спецификацию
 отчёта (<code>.ds</code>), манифест развёртывания/провайдеров БД (TOML)
-и визуальные поверхности (Web Viewer и desktop/web Studio).</li>
+и визуальные/авторские плагины (<code>DashSpec.Plugin.Studio</code> и
+др.).</li>
 <li><strong>Motivation:</strong> уйти от хрупких проприетарных BI-файлов
-и жёсткой привязки к одной СУБД в ядре; обеспечить строгую валидацию,
-предсказуемый пайплайн запросов и версионирование в Git.</li>
+и жёсткой привязки к одной СУБД в ядре; обеспечить строгую статическую
+валидацию, предсказуемый пайплайн запросов и версионирование в Git.</li>
 <li><strong>Vision:</strong> модульная архитектура
 (<code>module host</code>, <code>catalog</code>, <code>dashboard</code>,
-<code>section</code>) с подключаемыми коннекторами данных
-(<code>DashSpec.Connector.SqlServer</code> и др.) и плагинами
-визуализации.</li>
-<li><strong>Scope:</strong> парсер и компилятор <code>.ds</code>, ядро
-исполнения запросов и кросс-фильтрации, плагинная модель провайдеров,
-Web Host и Studio.</li>
+<code>section</code>) с F#-ядром разбора, собственным Language Server,
+подключаемыми коннекторами данных
+(<code>DashSpec.Connector.SqlServer</code> и др.), плагинами командной
+плоскости и встроенным плагином авторинга
+<code>DashSpec.Plugin.Studio</code>.</li>
+<li><strong>Scope:</strong> F#-модель и парсер <code>.ds</code>,
+компилятор и рантайм запросов/кросс-фильтрации, LSP-сервер, плагинная
+модель провайдеров, визуализации и Studio.</li>
 <li><strong>Non-goals:</strong> монолитный комбайн, зашивающий
 конкретную БД или вендорский UI внутрь ядра компилятора
 спецификаций.</li>
