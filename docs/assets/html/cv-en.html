@@ -193,9 +193,10 @@ substitute implementations via interfaces; separate <strong>test
 projects</strong> for core layers, publish, validation, web, acceptance,
 preparation.</li>
 <li>The <strong>prepare → validate → publish → portal</strong> chain is
-conceptually similar to the <strong>import-substitution web
+conceptually aligned with the <strong>in-house corporate web
 portal</strong> (second case below): same classes of problems (tags,
-documents, attributes), different stack and code ownership.</li>
+documents, attributes), vendor-independent architecture, and full code
+ownership.</li>
 </ul>
 <p><strong>My contribution — EDW web portal (case, STAR)</strong></p>
 <p><em>Situation:</em> after several Western vendors left the market,
@@ -420,10 +421,11 @@ Science — until 2013</h3>
 <p>Computers, complexes, systems and networks · incomplete higher
 education</p>
 <h2 id="skills">Skills</h2>
-<p><strong>Languages and platforms:</strong> C# (9+ years), F#, .NET
-Framework 2.0–4.8, .NET Core, .NET 8 / 9, ASP.NET Core, ASP.NET MVC,
-Blazor WebAssembly, Avalonia UI, Entity Framework / EF Core, ADO.NET,
-LINQ, SQL, TypeScript / Python (tooling and workers)</p>
+<p><strong>Languages and platforms:</strong> C# (9+ years), F#, Lean 4
+(formal verification), .NET Framework 2.0–4.8, .NET Core, .NET 8 / 9,
+ASP.NET Core, ASP.NET MVC, Blazor WebAssembly, Avalonia UI, Entity
+Framework / EF Core, ADO.NET, LINQ, SQL, TypeScript / Python / Lua
+(tooling, Mathics3 CAS, and publishing pipelines)</p>
 <p><strong>Architecture and practices:</strong> microservices, SOA, REST
 API, GraphQL (HotChocolate), DSL and parser design (DashSpec
 <code>.ds</code>, command and keyboard notations), plugin architectures,
@@ -660,6 +662,40 @@ conformance checks and NuGet.org Trusted Publishing.</li>
 <code>LanguageIntelligence</code>, <code>Cockpit.DataBus</code>.</li>
 <li><strong>Non-goals:</strong> coupling platform contracts to
 product-specific UI frameworks.</li>
+</ul></li>
+<li><p><strong><a
+href="https://karataevdmitry.github.io/discrete-quantum-mechanics/">Formal
+Verification in Lean 4 &amp; “Discrete Quantum Mechanics” Series
+(<code>mt-lattice-fluid</code>)</a></strong> — R&amp;D project at the
+intersection of mathematical physics, formal methods, and scientific
+publishing: <strong>40+ modules of machine-checked proofs in Lean
+4</strong> (strictly constructive kernel with zero <code>sorryAx</code>,
+zero <code>Classical.choice</code>, and zero
+<code>native_decide</code>), paired with a bilingual 5-book monograph
+series and 8-volume Making-Of archive (<code>XeLaTeX</code> +
+interactive <code>plasTeX / Lean 4 Blueprint</code> dependency graphs +
+<code>Pandoc Lua</code> + <code>MkDocs</code>). <strong>Why:</strong>
+ground a two-sorted algebraic model and its continuum projective limit
+in machine-verified theorems and a reproducible symbolic computation
+pipeline (including upstream contributions to the open-source <strong><a
+href="https://github.com/Mathics3">Mathics3</a></strong> computer
+algebra system).</p>
+<ul>
+<li><strong>Purpose:</strong> guarantee 100% machine-checked soundness
+of the mathematical kernel in Lean 4 and automated single-source
+synchronization across formal proofs, the modular LaTeX Formula Index,
+and the web portal.</li>
+<li><strong>Motivation:</strong> eliminate unverified analytical
+assumptions and manual transcription drift between formal code and
+mathematical prose.</li>
+<li><strong>Vision:</strong> a unified reproducible pipeline
+<code>Lean 4 ↔︎ LaTeX Formula Index ↔︎ Interactive Blueprint ↔︎ CAS</code>.</li>
+<li><strong>Scope:</strong> Lean 4 formalization
+(<code>Constructive/</code>, <code>MtCarrier/</code>), Python/Lua
+scientific build and terminology verification toolchain, PDF monographs,
+and interactive theorem blueprints.</li>
+<li><strong>Non-goals:</strong> heuristic numerical curve-fitting
+without constructive formal proof.</li>
 </ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong> —

@@ -195,9 +195,10 @@ API-сборок под контракты модели — без опоры н
 развиты отдельные <strong>тестовые проекты</strong> по ключевым слоям
 (ядро, публикация, валидация, веб, приёмочные, подготовка).</li>
 <li>Контур <strong>подготовка → валидация → публикация → портал</strong>
-сопоставим по смыслу с <strong>импортозамещённым веб-порталом</strong>
-(второй кейс ниже): те же классы задач (теги, документы, атрибуты),
-другой стек и владение кодом.</li>
+сопоставим по смыслу с <strong>собственным корпоративным
+веб-порталом</strong> (второй кейс ниже): те же классы задач (теги,
+документы, атрибуты), переход с вендорского решения на собственный стек
+и владение кодом.</li>
 </ul>
 <p><strong>Мой вклад — веб-портал EDW (кейс, STAR)</strong></p>
 <p><em>Ситуация:</em> после ухода ряда западных вендоров с рынка
@@ -454,10 +455,11 @@ Reflection</strong> и <strong>отключить несколькими стр�
 <p>Вычислительные машины, комплексы, системы и сети · неоконченное
 высшее</p>
 <h2 id="навыки">Навыки</h2>
-<p><strong>Языки и платформы:</strong> C# (9+ лет), F#, .NET Framework
-2.0–4.8, .NET Core, .NET 8 / 9, ASP.NET Core, ASP.NET MVC, Blazor
-WebAssembly, Avalonia UI, Entity Framework / EF Core, ADO.NET, LINQ,
-SQL, TypeScript / Python (инструментарий и воркеры)</p>
+<p><strong>Языки и платформы:</strong> C# (9+ лет), F#, Lean 4
+(формальная верификация), .NET Framework 2.0–4.8, .NET Core, .NET 8 / 9,
+ASP.NET Core, ASP.NET MVC, Blazor WebAssembly, Avalonia UI, Entity
+Framework / EF Core, ADO.NET, LINQ, SQL, TypeScript / Python / Lua
+(инструментарий, CAS Mathics3 и конвейеры сборки)</p>
 <p><strong>Архитектура и практики:</strong> микросервисы, SOA, REST API,
 GraphQL (HotChocolate), разработка DSL и парсеров (DashSpec
 <code>.ds</code>, нотации команд и клавиш), плагинные архитектуры, WCF,
@@ -585,6 +587,38 @@ Publishing.</li>
 <code>LanguageIntelligence</code>, <code>Cockpit.DataBus</code>.</li>
 <li><strong>Non-goals:</strong> смешивание платформенных контрактов с
 прикладным UI конкретных продуктов.</li>
+</ul></li>
+<li><p><strong><a
+href="https://karataevdmitry.github.io/discrete-quantum-mechanics/">Формальная
+верификация на Lean 4 и серия «Дискретная квантовая механика»
+(<code>mt-lattice-fluid</code>)</a></strong> — R&amp;D-проект на стыке
+математической физики, формальных методов и научной публикации:
+<strong>40+ модулей машинно-проверяемых доказательств на Lean 4</strong>
+(конструктивное ядро без аксиомы выбора <code>Classical.choice</code>,
+без пропусков <code>sorryAx</code> и без бинарного оракула
+<code>native_decide</code>), сопровождаемых двуязычной серией из 5
+монографий и 8 исторических томов (<code>XeLaTeX</code> + интерактивные
+графы зависимостей теорем <code>plasTeX / Lean 4 Blueprint</code> +
+<code>Pandoc Lua</code> + <code>MkDocs</code>). <strong>Зачем:</strong>
+свести дискретную алгебраическую модель и её непрерывный проективный
+предел к строго верифицируемым теоремам и воспроизводимому
+вычислительному конвейеру (включая контрибьюты в open-source систему
+компьютерной алгебры <strong><a
+href="https://github.com/Mathics3">Mathics3</a></strong>).</p>
+<ul>
+<li><strong>Purpose:</strong> обеспечить 100%-ю машинную проверяемость
+математического ядра теории в Lean 4 и автоматическую синхронизацию
+между формальными доказательствами, LaTeX-формулами и веб-порталом.</li>
+<li><strong>Motivation:</strong> исключить непроверенные аналитические
+допущения и ручной перенос формул между кодом и текстом монографии.</li>
+<li><strong>Vision:</strong> единый воспроизводимый конвейер
+<code>Lean 4 ↔︎ LaTeX Formula Index ↔︎ Interactive Blueprint ↔︎ CAS</code>.</li>
+<li><strong>Scope:</strong> формальные доказательства на Lean 4
+(<code>Constructive/</code>, <code>MtCarrier/</code>), компилятор и
+линтеры научной прозы/формул на Python и Lua, публикация PDF и
+интерактивных чертежей теорем.</li>
+<li><strong>Non-goals:</strong> неформальные «численные подгонки» без
+конструктивного доказательства в ядре.</li>
 </ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong> —
