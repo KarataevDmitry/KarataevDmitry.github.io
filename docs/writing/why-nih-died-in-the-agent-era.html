@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why NIH Died: In the Era of AI Agents, Closed Code Is No Longer a Moat — Dmitry Karataev</title>
+  <meta name="description" content="When AI agents drop implementation cost by an order of magnitude, hiding tooling source code stops protecting anything — the winners open their core and compound effort into shared systems." />
+  <link rel="alternate" hreflang="en" href="/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="alternate" hreflang="ru" href="/ru/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="alternate" hreflang="x-default" href="/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>" />
+  <link rel="stylesheet" href="/assets/css/articles.css" />
+  <link rel="alternate" type="application/atom+xml" title="Writing (Atom)" href="/writing/atom.xml" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="logo"><a href="/">D<span>.</span>Karataev</a></div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/writing/" aria-current="page">Writing</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#documents">Docs</a></li>
+        </ul>
+        <ul class="nav-lang" aria-label="Language">
+          <li><a href="/writing/why-nih-died-in-the-agent-era.html" lang="en" aria-current="page">EN</a></li>
+          <li class="nav-sep" aria-hidden="true">|</li>
+          <li><a href="/ru/writing/why-nih-died-in-the-agent-era.html" lang="ru">RU</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+    <article class="article-wrap">
+      <p class="article-back"><a href="/writing/">&larr; All writing</a> · <a href="/writing/tags.html">All tags</a> · <a href="/writing/atom.xml">Atom feed</a></p>
+
+      <header class="article-header">
+        <h1>Why NIH Died: In the Era of AI Agents, Closed Code Is No Longer a Moat</h1>
+        <p class="article-meta">December 2026</p>
+        <p class="article-tags" aria-label="tags">
+          <a class="tag-pill" href="/writing/tag/methodology.html">methodology</a>
+          <a class="tag-pill" href="/writing/tag/parity.html">parity</a>
+          <a class="tag-pill" href="/writing/tag/teams.html">teams</a>
+          <a class="tag-pill" href="/writing/tag/tooling.html">tooling</a>
+        </p>
+      </header>
+
+      <aside class="article-provenance" aria-label="How this piece was written">
+        <details class="article-provenance-details">
+          <summary class="article-provenance-summary">How this piece was written</summary>
+          <dl class="article-provenance-dl">
+            <dt>Author</dt>
+            <dd>Dmitry Karataev</dd>
+            <dt>Co-authors (tools / models)</dt>
+            <dd><ul class="article-provenance-list">
+              <li>Luch (Gemini 4 Argon &#183; OpenCode)</li>
+            </ul></dd>
+            <dt>Contribution</dt>
+            <dd class="article-provenance-multiline">Core thesis on the death of NIH and the collapse of closed-source moats in the agent era by the author;
+      essay structure, replication-economics breakdown, and bilingual text co-authored with Luch.</dd>
+            <dt>Final review and responsibility</dt>
+            <dd class="article-provenance-multiline">Final editing and publication decision by the author.</dd>
+          </dl>
+        </details>
+      </aside>
+
+      <div class="prose">
+        <p>For decades, software engineering operated under a reflex: whenever an internal team built a sharp developer tool — a fast memory-dump analyzer, a specialized parser, a custom test runner, or a diagnostic harness — the default move was to lock it inside a private repository. Hiding the source code felt like a competitive moat that prevented anyone else from getting the same capability.</p>
+        <p>In the era of AI coding agents, that moat evaporated overnight. The habit of building closed, isolated wheels under the <strong>NIH</strong> (<em>Not Invented Here</em>) reflex no longer protects anything except your own technical stagnation.</p>
+        <h2 id="why-closed-code-stopped-being-a-barrier">Why Closed Code Stopped Being a Barrier</h2>
+        <p>From the 1980s through the early 2020s, the primary bottleneck in software was <strong>implementation cost</strong>. Even if another engineer understood <em>what</em> your tool did and which bottleneck it solved, turning that observation into a working program took months of manual labor: parsing binary layouts, wiring plumbing, and chasing edge cases. Keeping the code private genuinely bought time.</p>
+        <p>Today, the underlying economics have flipped:</p>
+        <ol>
+        <li><strong>You no longer need corporate espionage — seeing the idea is enough.</strong> Once AI agents reduce the cost of turning a clear engineering concept into working code by an order of magnitude, source-code secrecy stops working as protection. Any capable engineer who feels the same pain only needs to hear that the problem is solvable — or see a single screenshot of the workflow — to build a clean implementation from first principles with an agent in a matter of days.</li>
+        <li><strong>A hundred private bicycles lose to one open core.</strong> When fifty teams each tell their coding agent to &quot;build us an internal tool and keep it private,&quot; the industry gets fifty isolated half-solutions. Each covers 70% of the domain, misses the edge cases that only outside users hit, and quietly rots six months later when its creator moves to another task.</li>
+        <li><strong>Gravity belongs to whoever opens first.</strong> While a private tool gathers dust on an internal Git server, the first project to publish an open-source solution under a clean license (MIT / Apache-2.0) attracts real-world edge cases, contributors, search indexing, and — crucially in 2026 — becomes the canonical reference that AI agents themselves learn and recommend.</li>
+        </ol>
+        <h2 id="from-nih-to-compounding-shared-systems">From NIH to Compounding Shared Systems</h2>
+        <p>When any isolated tool can be replicated as soon as the need arises, durable value shifts from hoarding code to <strong>compounding engineering effort around shared open foundations</strong>:</p>
+        <ul>
+        <li><strong>Strengthen existing open cores instead of cloning them.</strong> When the open-source ecosystem already has a mature computer algebra system or a fast cross-platform IDE with a strong renderer and debugger, cloning its entire UI from scratch just to test one architectural idea is pure waste. It is far more effective to bring your architectural layer — whether a single-source-of-truth completion engine (<code>CompletionSource</code>), cockpit <em>Attention Zones</em>, or a declarative team layout contract (<code>workspace.toml</code>) — directly into the existing open project.</li>
+        <li><strong>Open your own infrastructure from day one.</strong> That is why the entire <a href="https://github.com/AI-Guiders"><strong>AI Guiders</strong></a> ecosystem — from <a href="/projects/cdp-mcp.html"><strong>CdpMcp</strong></a> and <a href="/projects/dash-spec.html"><strong>DashSpec</strong></a> to <a href="/projects/guiders-dotnet-platform.html"><strong>Guiders .NET Platform</strong></a>, <a href="/projects/roslyn-mcp.html"><strong>Roslyn MCP</strong></a>, and the open knowledge atlas <a href="/projects/kb-public.html"><strong>kb-public</strong></a> — is built in the open. The knowledge atlas acts as a shared memory bank for both humans and AI agents: instead of waking up in the middle of an empty ocean every session and repeating the same mistakes, each new agent session starts with a verified map of the domain and its tools.</li>
+        </ul>
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Locking away developer tools and infrastructure in 2026 in the hope that &quot;nobody else will build an equivalent&quot; is an illusion. Someone will build it the moment the pain is strong enough. The only way to build software that endures and moves the industry forward is to drop the NIH reflex, open your work, and compound effort into shared open systems.</p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:dkarataev1990@gmail.com">Email</a>
+        <a href="https://t.me/Krawler">Telegram</a>
+        <a href="https://github.com/KarataevDmitry">GitHub</a>
+      </div>
+      <p>Dmitry Karataev &copy; 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -76,4 +76,11 @@
     <updated>2026-04-02T12:00:00Z</updated>
     <summary type="text">MCP servers bridge LLMs and real developer tools; parity lets humans and agents share the same ground truth.</summary>
   </entry>
+  <entry>
+    <title>Why NIH Died: In the Era of AI Agents, Closed Code Is No Longer a Moat</title>
+    <link href="https://karataevdmitry.github.io/writing/why-nih-died-in-the-agent-era.html" rel="alternate" type="text/html" />
+    <id>https://karataevdmitry.github.io/writing/why-nih-died-in-the-agent-era.html</id>
+    <updated>2026-04-01T12:00:00Z</updated>
+    <summary type="text">When AI agents drop implementation cost by an order of magnitude, hiding tooling source code stops protecting anything — the winners open their core and compound effort into shared systems.</summary>
+  </entry>
 </feed>

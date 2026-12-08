@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Почему NIH умер: в эпоху ИИ-агентов закрытый код больше не защищает — Дмитрий Каратаев</title>
+  <meta name="description" content="Когда стоимость воплощения идеи в код падает на порядок, утаивание исходников перестаёт быть конкурентным рвом — выигрывают те, кто открывает ядро и складывает усилия в общие системы." />
+  <link rel="alternate" hreflang="en" href="/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="alternate" hreflang="ru" href="/ru/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="alternate" hreflang="x-default" href="/writing/why-nih-died-in-the-agent-era.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F4BB;</text></svg>" />
+  <link rel="stylesheet" href="/assets/css/articles.css" />
+  <link rel="alternate" type="application/atom+xml" title="Тексты (Atom)" href="/ru/writing/atom.xml" />
+</head>
+<body>
+  <a href="#main" class="skip-link">К содержанию</a>
+
+  <nav aria-label="Основная навигация">
+    <div class="nav-inner">
+      <div class="logo"><a href="/ru/">Д<span>.</span>Каратаев</a></div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="/ru/#about">О себе</a></li>
+          <li><a href="/ru/#projects">Проекты</a></li>
+          <li><a href="/ru/writing/" aria-current="page">Тексты</a></li>
+          <li><a href="/ru/#experience">Опыт</a></li>
+          <li><a href="/ru/#documents">Документы</a></li>
+        </ul>
+        <ul class="nav-lang" aria-label="Язык">
+          <li><a href="/writing/why-nih-died-in-the-agent-era.html" lang="en">EN</a></li>
+          <li class="nav-sep" aria-hidden="true">|</li>
+          <li><a href="/ru/writing/why-nih-died-in-the-agent-era.html" lang="ru" aria-current="page">RU</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+    <article class="article-wrap">
+      <p class="article-back"><a href="/ru/writing/">&larr; Все тексты</a> · <a href="/ru/writing/tags.html">Все теги</a> · <a href="/ru/writing/atom.xml">Лента Atom</a></p>
+
+      <header class="article-header">
+        <h1>Почему NIH умер: в эпоху ИИ-агентов закрытый код больше не защищает</h1>
+        <p class="article-meta">Декабрь 2026</p>
+        <p class="article-tags" aria-label="tags">
+          <a class="tag-pill" href="/ru/writing/tag/methodology.html">methodology</a>
+          <a class="tag-pill" href="/ru/writing/tag/parity.html">parity</a>
+          <a class="tag-pill" href="/ru/writing/tag/teams.html">teams</a>
+          <a class="tag-pill" href="/ru/writing/tag/tooling.html">tooling</a>
+        </p>
+      </header>
+
+      <aside class="article-provenance" aria-label="Как написан этот текст">
+        <details class="article-provenance-details">
+          <summary class="article-provenance-summary">Как написан этот текст</summary>
+          <dl class="article-provenance-dl">
+            <dt>Автор</dt>
+            <dd>Дмитрий Каратаев</dd>
+            <dt>Соавторы (инструменты / модели)</dt>
+            <dd><ul class="article-provenance-list">
+              <li>Луч (Gemini 4 Argon &#183; OpenCode)</li>
+            </ul></dd>
+            <dt>Вклад</dt>
+            <dd class="article-provenance-multiline">Исходный тезис о смерти NIH и обесценивании закрытого кода при появлении ИИ-агентов — автор;
+      структура эссе, разбор экономики повторяемости и двуязычный текст — совместная работа с Лучом.</dd>
+            <dt>Финальная проверка и ответственность</dt>
+            <dd class="article-provenance-multiline">Финальная редактура и решение о публикации — за автором.</dd>
+          </dl>
+        </details>
+      </aside>
+
+      <div class="prose">
+        <p>Десятилетиями в индустрии разработки держался негласный рефлекс: если команда внутри компании написала удачный инженерный инструмент — быстрый профилировщик, специализированный парсер, внутренний тестовый раннер или обвязку для диагностики — его нужно спрятать в закрытом репозитории под грифом «коммерческая тайна». Казалось, что закрытый исходный код — это защитный ров (<em>moat</em>), который не позволит другим получить такое же преимущество.</p>
+        <p>В эпоху ИИ-агентов этот ров высох за одну ночь. Привычка городить закрытые велосипеды по принципу <strong>NIH</strong> (<em>Not Invented Here</em> — «не у нас придумано») больше не защищает ничего, кроме собственного технического отставания.</p>
+        <h2 id="section">Почему закрытый код перестал быть барьером</h2>
+        <p>В классической разработке 1980–2020-х годов главным узким горлышком была <strong>стоимость кодирования</strong> (<em>implementation cost</em>). Даже если другой инженер точно понимал, <em>что именно</em> делает ваш инструмент и какую боль он решает, путь от идеи до работающего прототипа требовал месяцев рутинного труда: разбора бинарных форматов, написания обвязки, отладки краевых случаев. Утаивание исходного кода действительно покупало время.</p>
+        <p>Сегодня экономика изменилась фундаментально:</p>
+        <ol>
+        <li><strong>Промышленный шпионаж больше не нужен — достаточно увидеть саму идею.</strong> Как только стоимость перевода понятной инженерной идеи в работающий код с помощью ИИ-агентов упала на порядок, секретность исходников перестала работать. Любому толковому инженеру, у которого болит та же самая проблема, достаточно увидеть описание задачи или один раз взглянуть на то, что решение в принципе возможно, — и он вместе с агентом воспроизведёт чистую реализацию с нуля за несколько дней.</li>
+        <li><strong>Сто закрытых велосипедов хуже одного открытого ядра.</strong> Когда каждая команда по старой привычке просит своего агента «написать внутренний инструмент для себя и никому не показывать», в индустрии рождаются десятки изолированных полуфабрикатов. Каждый из них решает задачу на 70%, не проходит проверку внешними сценариями и тихо умирает через полгода, когда у автора меняются приоритеты.</li>
+        <li><strong>Гравитацию забирает тот, кто открылся первым.</strong> Пока закрытый инструмент пылится во внутреннем GitLab, тот, кто первым выложил аналогичное решение в открытый доступ под нормальной лицензией (MIT / Apache-2.0), собирает вокруг себя живые кейсы, баг-репорты, контрибьюторов и — что не менее важно сегодня — попадает в индекс поисковиков и в рабочий контекст самих ИИ-агентов как стандарт де-факто.</li>
+        </ol>
+        <h2 id="nih">От NIH к складыванию усилий</h2>
+        <p>Если любой изолированный инструмент может быть легко пересобран соседом, то настоящая ценность смещается с «утаить код» на <strong>совместное доведение открытых систем до уровня качества, недоступного одиночкам</strong>:</p>
+        <ul>
+        <li><strong>Не переписывать чужое сильное ядро, а усиливать его своим слоем.</strong> Если в открытой экосистеме уже есть зрелая система компьютерной алгебры или быстрая кроссплатформенная IDE с отличным рендерингом и отладчиком, бессмысленно тратить жизнь на клонирование их базового UI ради одной архитектурной идеи. Намного сильнее принести свою идею — единый источник истины для автодополнения (<code>CompletionSource</code>), эргономическую модель зон внимания (<em>Attention Zones</em>) или декларативную фиксацию командной раскладки (<code>workspace.toml</code>) — прямо в существующий открытый проект.</li>
+        <li><strong>Открывать собственные инструменты сразу.</strong> Именно поэтому вся экосистема <a href="https://github.com/AI-Guiders"><strong>AI Guiders</strong></a> — от <a href="/ru/projects/cdp-mcp.html"><strong>CdpMcp</strong></a> и <a href="/ru/projects/dash-spec.html"><strong>DashSpec</strong></a> до <a href="/ru/projects/guiders-dotnet-platform.html"><strong>Guiders .NET Platform</strong></a>, <a href="/ru/projects/roslyn-mcp.html"><strong>Roslyn MCP</strong></a> и открытого атласа знаний <a href="/ru/projects/kb-public.html"><strong>kb-public</strong></a> — изначально строится в открытом контуре. Атлас знаний здесь работает как открытая «копилка опыта» для людей и ИИ-агентов: вместо того чтобы каждая новая сессия агента просыпалась посреди пустого океана и наступала на одни и те же грабли, она сразу получает проверенную карту предметной области и инструментов.</li>
+        </ul>
+        <h2 id="section-1">Вывод</h2>
+        <p>Закрывать инфраструктурный и инструментальный код в надежде, что «никто не сделает аналог», в 2026 году — иллюзия. Аналог сделают при первом же появлении потребности. Единственный способ строить вещи, которые живут долго и меняют индустрию, — отказаться от синдрома NIH, открывать свои наработки и объединять усилия вокруг общих открытых систем.</p>
+
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="contact-links">
+        <a href="mailto:dkarataev1990@gmail.com">Email</a>
+        <a href="https://t.me/Krawler">Telegram</a>
+        <a href="https://github.com/KarataevDmitry">GitHub</a>
+      </div>
+      <p>Дмитрий Каратаев &copy; 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
