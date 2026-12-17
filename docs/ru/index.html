@@ -306,7 +306,7 @@
             <span class="accent">Разработчик ПО</span>
           </h1>
           <p class="lead">
-            Более 9 лет бэкенд-разработки на C#/.NET (также F#). Создаю декларативные платформы и DSL (<strong>DashSpec</strong>), единую агентную среду разработки <strong>CdpMcp</strong>, модульную платформу <strong>Guiders .NET Platform</strong> и серию <strong>MCP-серверов</strong>, дающих ИИ-ассистентам доступ к компиляторам, отладчикам и системам сборки.
+            Backend-разработчик на <strong>C# / .NET</strong> (9+ лет, также <strong>F#</strong>): микросервисы, REST API, SOA, GraphQL, предметно-ориентированные языки (DSL), инженерные и документооборотные системы. Опыт полного цикла SDLC, рефакторинга и перевода монолитов к сервисной архитектуре, внедрения DI, unit-тестов, Agile-практик (DoR/DoD/AC), документации и баз знаний. Параллельно с основной работой развиваю <strong>открытую экосистему инструментов разработки и DSL-платформ</strong>: <strong><a href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong> (декларативная архитектура <code>.as</code>/<code>.asproj</code>, верификация зависимостей через ArchUnitNET/Roslyn и Blazor-портал), <strong><a href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong> (параметрическое F#-ядро компилятора и парсера DSL), <strong><a href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> (декларативная BI-платформа и DSL <code>.ds</code>), <strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp</a></strong> (Cognitive Dev Platform — агентная IDE-подложка с Roslyn, F#, DAP-отладчиком, сборкой и памятью), <strong><a href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders .NET Platform</a></strong> (50+ модульных NuGet-пакетов на C# и F#) и <strong><a href="https://github.com/AI-Guiders/cascade-ide">Cascade IDE</a></strong> (desktop IDE на .NET/Avalonia). Автор методологии <strong>agent-first-learn</strong>.
           </p>
           <div class="hero-buttons">
             <a href="https://github.com/KarataevDmitry" class="btn btn-primary">
@@ -349,201 +349,126 @@
     <section id="projects">
       <div class="container">
         <h2 class="section-title">Открытые проекты</h2>
-        <p class="section-subtitle">Платформы, DSL и MCP-серверы &mdash; ИИ получает инструменты разработчика, а не только текст файлов. <a href="/ru/writing/why-these-projects-parity.html">Зачем эти проекты?</a></p>
+        <p class="section-subtitle">Платформы, DSL и MCP-серверы — инструменты разработчика для ИИ-ассистента вместо голой работы с текстом. <a href="/writing/why-these-projects-parity.html">Зачем эти проекты?</a></p>
         <div class="projects-grid">
-
           <div class="project-card">
             <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F4CA;</div>
-              <h3><a href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></h3>
+              <h3><strong><a href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong></h3>
             </div>
-            <p class="desc">Декларативная BI-платформа и DSL (<code>.ds</code>) на .NET 11 (C# 15 / F# 11) для операционных дашбордов: текстовые спеки в Git &rarr; F#-парсер, компилятор и LSP &rarr; Web Host и плагины (<code>DashSpec.Plugin.Studio</code>, <code>Commands</code>, <code>ECharts</code>/<code>Radzen</code>, провайдеры БД).</p>
+            <p class="desc">декларативный язык архитектурных спецификаций (<code>.as</code> / <code>.asproj</code>) и платформа верификации зависимостей на <strong>.NET 11 (C# 15 / F# 11)</strong> поверх языкового ядра <strong>LangSpec</strong>: описание слоёв, границ (<code>allow</code>/<code>deny</code>, <code>default=deny</code>), палитр и досок (<code>module archboard</code>, <code>module interaction</code>) → движки проверки скомпилированных сборок и исходников (<strong>ArchUnitNET</strong>, <strong>Roslyn</strong>), CLI (<code>asc check</code>) и интерактивный Blazor-портал с Mermaid/ELK-визуализацией (<code>ArchSpec.Host</code>, <code>ArchSpec.Plugin.Viz.Mermaid</code>, F# <code>ArchSpec.Modeling</code>). <strong>Зачем:</strong> проверять архитектурные инварианты в CI/CLI и видеть живые срезы графа зависимостей вместо устаревших схем.</p>
             <div class="tags">
-              <span class="tag">C# 15</span>
-              <span class="tag">F# 11</span>
-              <span class="tag">DSL</span>
+              <span class="tag">C#</span>
+              <span class="tag">F#</span>
               <span class="tag">.NET 11</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F9E0;</div>
-              <h3><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp (CDP)</a></h3>
-            </div>
-            <p class="desc">Cognitive Dev Platform: единый агентный IDE-фасад и durable-сервис (<code>CdpService</code> + <code>CdpGatekeeper</code>) поверх Roslyn C#, F#, TypeScript, DAP-отладки, сборки, терминала и памяти с фазовым каталогом <code>f(phase, object, language)</code>.</p>
-            <div class="tags">
-              <span class="tag">C#</span>
-              <span class="tag">F#</span>
-              <span class="tag">Agent IDE</span>
-              <span class="tag">MCP</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F9E9;</div>
-              <h3><a href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders .NET Platform</a></h3>
-            </div>
-            <p class="desc">Линейка из 50+ модульных NuGet-пакетов (<code>AIGuiders.Platform.*</code>, <a href="https://github.com/AI-Guiders/guiders-core">guiders-core</a>) на C# и F#: <code>CommandPlane</code>, парсеры нотаций клавиш и аргументов, F# SSOT графа связей кода и шина событий кокпита.</p>
-            <div class="tags">
-              <span class="tag">C#</span>
-              <span class="tag">F#</span>
-              <span class="tag">NuGet</span>
-              <span class="tag">Architecture</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x2708;&#xFE0F;</div>
-              <h3><a href="https://github.com/AI-Guiders/cascade-ide">Cascade IDE</a></h3>
-            </div>
-            <p class="desc">Desktop IDE для совместной работы человека и агента с .NET: кокпит внимания (PFD/MFD), in-proc MCP, интеграция Roslyn/отладки/сборки, готовность окружения (Dark Cockpit).</p>
-            <div class="tags">
-              <span class="tag">C#</span>
-              <span class="tag">Avalonia</span>
-              <span class="tag">IDE</span>
-              <span class="tag">Agents</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F4DD;</div>
-              <h3><a href="https://github.com/AI-Guiders/agent-notes-mcp">agent-notes-mcp</a></h3>
-            </div>
-            <p class="desc">MCP памяти агента и knowledge base 2.0: один TOML-конфиг (SSOT с IDE), hot-context, маршрутизация, localhost status на loopback. Публичный срез: <a href="https://github.com/AI-Guiders/kb-public">kb-public</a>. <a href="/ru/writing/agent-notes-mcp-2-one-config.html">Зачем один конфиг?</a></p>
-            <div class="tags">
-              <span class="tag">MCP</span>
-              <span class="tag">Knowledge</span>
-              <span class="tag">Memory</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F4D6;</div>
-              <h3><a href="https://github.com/AI-Guiders/kb-public">kb-public</a></h3>
-            </div>
-            <p class="desc">Публичный read-only срез knowledge base (CC BY-SA): плейбуки, ядро целостности, маршрутизация доменов — материал для агентов без полного закрытого канона. В паре с <a href="https://github.com/AI-Guiders/agent-notes-mcp">agent-notes-mcp</a>.</p>
-            <div class="tags">
-              <span class="tag">Knowledge</span>
-              <span class="tag">CC BY-SA</span>
-              <span class="tag">Агенты</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F50D;</div>
-              <h3><a href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></h3>
-            </div>
-            <p class="desc">MCP поверх Roslyn: диагностики, быстрые исправления, переход к определению, поиск ссылок, переименование, структура решения. У ИИ тот же слой анализа кода, что и в IDE.</p>
-            <div class="tags">
-              <span class="tag">C#</span>
               <span class="tag">Roslyn</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Semantic Analysis</span>
             </div>
           </div>
 
           <div class="project-card">
             <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F41B;</div>
-              <h3><a href="https://github.com/AI-Guiders/dotnet-debug-mcp">dotnet-debug-mcp</a></h3>
+              <h3><strong><a href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong></h3>
             </div>
-            <p class="desc">Отладка .NET через DAP (netcoredbg): точки останова, запуск/attach, стек, переменные, шаги, continue/stop. Воспроизводимая отладка из чата.</p>
+            <p class="desc">параметрическое доменно-нейтральное F#-ядро компилятора и парсера DSL на <strong>.NET 11 (F# 11)</strong>: принимает декларативное описание алфавита и субграмматики (<code>.lang</code>) и обеспечивает лексинг, синтаксический разбор, AST, round-trip печать (<code>AstPrinter</code>), типизацию, <code>WiringGraph</code> / <code>FlowGraph</code> и мост к LSP (<code>LanguageServerBridge</code>). <strong>Зачем:</strong> строить внешние DSL (<code>ArchSpec</code> и др.) декларативно поверх единого проверенного ядра без дублирования парсеров и форматоров.</p>
+            <div class="tags">
+              <span class="tag">F#</span>
+              <span class="tag">.NET 11</span>
+              <span class="tag">DSL</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <h3><strong><a href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong></h3>
+            </div>
+            <p class="desc">декларативная BI-платформа и предметно-ориентированный язык (<code>.ds</code>) на <strong>.NET 11 (C# 15 / F# 11)</strong> для операционных дашбордов: текстовые спецификации в Git → F#-парсер и компилятор (<code>DashSpec.Modeling.Parse</code>, <code>DashSpec.Execution.Compilation</code>) → поверхности отображения (<code>DashSpec.Host</code>, <code>DashSpec.Surface.Blazor</code>, LSP-сервер <code>DashSpec.LanguageServer</code>) и подключаемые плагины (<code>DashSpec.Plugin.Studio</code>, <code>DashSpec.Plugin.Commands</code>, <code>DashSpec.Plugin.Export</code>, стеки визуализации <code>ECharts</code> / <code>Radzen</code> / <code>SelfMade</code>). <strong>Зачем:</strong> хранить и ревьюить дашборды, кросс-фильтры, схемы и каталоги отчётов как типизированный код в Git без привязки ядра к конкретной СУБД.</p>
             <div class="tags">
               <span class="tag">C#</span>
-              <span class="tag">DAP</span>
-              <span class="tag">Debugging</span>
-              <span class="tag">MCP</span>
+              <span class="tag">F#</span>
+              <span class="tag">.NET 11</span>
+              <span class="tag">Blazor</span>
             </div>
           </div>
 
           <div class="project-card">
             <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F3D7;&#xFE0F;</div>
-              <h3><a href="https://github.com/AI-Guiders/dotnet-build-test-mcp">dotnet-build-test-mcp</a></h3>
+              <h3><strong><a href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp (Cognitive Dev Platform)</a></strong></h3>
             </div>
-            <p class="desc"><code>dotnet build</code> / <code>dotnet test</code> с очередью single-flight и структурированными ошибками. ИИ видит суть сбоев, а не стены логов.</p>
+            <p class="desc">единый агентный IDE-фасад и durable-сервис (<code>CdpService</code> + <code>CdpGatekeeper</code>), объединяющий семантику кода (Roslyn C#, F#, TypeScript), буферы с семантическими якорями, сборку/тесты, DAP-отладку (<code>netcoredbg</code>), IDE-терминал (<code>cdp_shell_*</code> + <code>terminal-mcp</code>), память/знания и гибридный индекс кодовой базы. <strong>Зачем:</strong> дать ИИ-ассистенту устойчивую среду уровня IDE с фазовой маршрутизацией инструментов <code>catalog = f(phase, object, language)</code>.</p>
             <div class="tags">
               <span class="tag">C#</span>
-              <span class="tag">Build</span>
-              <span class="tag">Testing</span>
+              <span class="tag">F#</span>
               <span class="tag">MCP</span>
+              <span class="tag">Roslyn</span>
             </div>
           </div>
 
           <div class="project-card">
             <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F4F7;</div>
-              <h3><a href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-capture-mcp</a></h3>
+              <h3><strong><a href="https://github.com/AI-Guiders/guiders-dotnet-platform">Guiders .NET Platform (<code>guiders-dotnet-platform</code> &amp; <code>guiders-core</code>)</a></strong></h3>
             </div>
-            <p class="desc">Веб-камера и захват экрана, аудио, серии кадров (<a href="https://github.com/AI-Guiders/webcam-capture-mcp">capture</a> + <a href="https://github.com/AI-Guiders/webcam-analysis-mcp">analysis</a>), транскрипция Whisper. Мультимодальный вход для ассистента.</p>
+            <p class="desc">модульная линейка из 50+ NuGet-пакетов (<code>AIGuiders.Platform.*</code> и <code>AIGuiders.*</code>) на <strong>C# и F#</strong>, задающая общие контракты, командную плоскость (<code>CommandPlane</code>), парсеры нотаций (<code>Notations</code>), граф семантических связей кода (<code>LanguageIntelligence.Relations</code>) и шину данных кокпита (<code>Cockpit.DataBus</code>). <strong>Зачем:</strong> переиспользовать единое ядро маршрутизации команд, горячих клавиш, аргументов и проекций агентов между всеми продуктами экосистемы (CDP, Cascade IDE, Agent Forge).</p>
             <div class="tags">
               <span class="tag">C#</span>
-              <span class="tag">Multimodal</span>
-              <span class="tag">Whisper</span>
-              <span class="tag">MCP</span>
+              <span class="tag">F#</span>
+              <span class="tag">.NET</span>
+              <span class="tag">NuGet</span>
             </div>
           </div>
 
           <div class="project-card">
             <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F50E;</div>
-              <h3><a href="https://github.com/AI-Guiders/hybrid-codebase-index">hybrid-codebase-index</a></h3>
+              <h3><strong><a href="https://karataevdmitry.github.io/discrete-quantum-mechanics/">Формальная верификация на Lean 4 и серия «Дискретная квантовая механика» (<code>mt-lattice-fluid</code>)</a></strong></h3>
             </div>
-            <p class="desc">Гибридный индекс кодовой базы (FTS и опционально semantic): поиск, explain, verify идентификаторов — опора на индекс, а не угадывание символов.</p>
-            <div class="tags">
-              <span class="tag">C#</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Search</span>
-              <span class="tag">MCP</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F333;</div>
-              <h3><a href="https://github.com/AI-Guiders/git-mcp">git-mcp</a></h3>
-            </div>
-            <p class="desc">Git через MCP: status, diff, логические коммиты, preflight — та же гигиена репозитория, что нужна агенту рядом с компилятором.</p>
-            <div class="tags">
-              <span class="tag">Git</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Workflow</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F4DA;</div>
-              <h3><a href="https://github.com/AI-Guiders/agent-first-learn">agent-first-learn</a></h3>
-            </div>
-            <p class="desc">Практическое руководство по продуктивной разработке с ИИ: контекст, протоколы саммари, ограничения, философия «среда важнее модели».</p>
-            <div class="tags">
-              <span class="tag">Methodology</span>
-              <span class="tag">AI Safety</span>
-              <span class="tag">Best Practices</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="card-header">
-              <div class="card-icon" aria-hidden="true">&#x1F9EE;</div>
-              <h3><a href="https://karataevdmitry.github.io/discrete-quantum-mechanics/">Lean 4 &amp; DQM Monograph Series</a></h3>
-            </div>
-            <p class="desc">Формальная верификация на <strong>Lean 4</strong> (40+ конструктивных модулей без <code>sorryAx</code> и <code>native_decide</code>), двуязычная серия из 5 монографий и 8 исторических томов (XeLaTeX + интерактивные Lean 4 Blueprints) и контрибьюты в CAS <a href="https://github.com/Mathics3">Mathics3</a>.</p>
+            <p class="desc">R&amp;D-проект на стыке математической физики, формальных методов и научной публикации: <strong>40+ модулей машинно-проверяемых доказательств на Lean 4</strong> (конструктивное ядро без аксиомы выбора <code>Classical.choice</code>, без пропусков <code>sorryAx</code> и без бинарного оракула <code>native_decide</code>), сопровождаемых двуязычной серией из 5 монографий и 8 исторических томов (<code>XeLaTeX</code> + интерактивные графы зависимостей теорем <code>plasTeX / Lean 4 Blueprint</code> + <code>Pandoc Lua</code> + <code>MkDocs</code>). <strong>Зачем:</strong> свести дискретную алгебраическую модель и её непрерывный проективный предел к строго верифицируемым теоремам и воспроизводимому вычислительному конвейеру (включая контрибьюты в open-source систему компьютерной алгебры <strong><a href="https://github.com/Mathics3">Mathics3</a></strong>).</p>
             <div class="tags">
               <span class="tag">Lean 4</span>
-              <span class="tag">Formal Verification</span>
-              <span class="tag">Mathematical Physics</span>
-              <span class="tag">LaTeX</span>
             </div>
           </div>
 
+          <div class="project-card">
+            <div class="card-header">
+              <h3><strong><a href="https://github.com/AI-Guiders/RoslynMcp">RoslynMcp</a></strong></h3>
+            </div>
+            <p class="desc">MCP поверх Roslyn: диагностики, quick fixes, переход к определению, поиск вхождений, переименование, структура solution. <strong>Зачем:</strong> чтобы ассистент опирался на семантику C# и предлагал правки согласованно с компилятором.</p>
+            <div class="tags">
+              <span class="tag">C#</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Roslyn</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <h3><strong><a href="https://github.com/AI-Guiders/dotnet-debug-mcp">dotnet-debug-mcp</a></strong></h3>
+            </div>
+            <p class="desc">отладка .NET через DAP (netcoredbg): брейкпоинты, запуск под отладчиком, стек, переменные, шаги, continue/stop. <strong>Зачем:</strong> воспроизводимая отладка из чата без ручного копирования стек-трейсов.</p>
+            <div class="tags">
+              <span class="tag">.NET</span>
+              <span class="tag">MCP</span>
+              <span class="tag">DAP</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <h3><strong><a href="https://github.com/AI-Guiders/dotnet-build-test-mcp">dotnet-build-test-mcp</a></strong></h3>
+            </div>
+            <p class="desc"><code>dotnet build</code> / <code>dotnet test</code> с очередью и структурированным выводом ошибок и результатов тестов. <strong>Зачем:</strong> чтобы ИИ видел суть падений сборки и тестов без «простыни» лога.</p>
+            <div class="tags">
+              <span class="tag">MCP</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="card-header">
+              <h3><strong><a href="https://github.com/AI-Guiders/webcam-capture-mcp">webcam-capture-mcp</a></strong> + <strong><a href="https://github.com/AI-Guiders/webcam-analysis-mcp">webcam-analysis-mcp</a></strong></h3>
+            </div>
+            <p class="desc">захват веб-камеры и аудио, анализ и транскрипция (Whisper). <strong>Зачем:</strong> мультимодальные сценарии (голос/видео) в цепочке с ассистентом.</p>
+            <div class="tags">
+              <span class="tag">MCP</span>
+              <span class="tag">Whisper</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -554,43 +479,40 @@
         <h2 class="section-title">Опыт</h2>
         <p class="section-subtitle">Более 9 лет бэкенд-разработки: энергетика, документооборот, корпоративные системы.</p>
         <div class="timeline">
-
-          <div class="timeline-item current">
-            <div class="timeline-date">Сен 2023 &mdash; сейчас</div>
-            <div class="timeline-title">Эксперт по технической экспертизе и поддержке бэкенда</div>
-            <div class="timeline-company">System Solutions / NOVA Energies (Москва, удалённо)</div>
-            <p class="timeline-desc">
-              Системы управления инженерными данными для EPC digital twins. .NET&nbsp;9, ASP.NET Core, Blazor WASM, GraphQL (HotChocolate), SQL&nbsp;Server. Внедрение DI, unit-тестов, Agile и базы знаний команды.
-            </p>
+          <div class="timeline-item">
+            <div class="timeline-date">Сентябрь 2023 — декабрь 2026 &#183; удалённо</div>
+            <div class="timeline-title">эксперт по технической экспертизе и поддержке бэкенда</div>
+            <div class="timeline-company">ООО &#171;СИСТЕМНЫЕ РЕШЕНИЯ&#187; / ООО &#171;НОВА ЭНЕРДЖИС&#187; (Москва)</div>
+            <div class="timeline-desc"><p><strong>Энергетика</strong> · системы управления инженерными данными; по типу задач — <strong>сопоставимо с опытом контура Harvester и корпоративного веб-портала EDW</strong> (сбор, обработка и публикация данных, контур цифрового двойника EPC). <strong>Тимлид</strong> задаёт приоритеты и общее направление команды; ниже — <strong>личный вклад</strong> и два кейса (<strong>Harvester</strong>, <strong>веб-портал EDW</strong>).</p></div>
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-date">Фев 2022 &mdash; Сен 2023</div>
-            <div class="timeline-title">Сооснователь / Senior Backend Developer</div>
+            <div class="timeline-date">Февраль 2022 — сентябрь 2023 (1 год 8 месяцев)</div>
+            <div class="timeline-title">Co-founder / Senior Backend Developer (.NET)</div>
             <div class="timeline-company">Wissance</div>
-            <p class="timeline-desc">
-              Полный цикл SDLC: аналитика, документация, разработка, оценки. Бэкенд на .NET.
-            </p>
+            <div class="timeline-desc"><ul>
+<li>Кроссфункциональные задачи: анализ, документирование, разработка, оценка затрат — по большей части цикла <strong>SDLC</strong>.</li>
+</ul></div>
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-date">Авг 2020 &mdash; Фев 2022</div>
-            <div class="timeline-title">Разработчик ПО</div>
-            <div class="timeline-company">Electron-Service</div>
-            <p class="timeline-desc">
-              Веб-сервисы на .NET Core и SOA-контроллеры. Entity Framework Core, REST API, хранимые процедуры SQL&nbsp;Server.
-            </p>
+            <div class="timeline-date">Август 2020 — февраль 2022 (1 год 7 месяцев)</div>
+            <div class="timeline-title">техник-программист</div>
+            <div class="timeline-company">ООО &#171;Электрон-сервис&#187;</div>
+            <div class="timeline-desc"><ul>
+<li>Стек: <strong>.NET Core</strong>, <strong>Entity Framework Core</strong>, <strong>REST API</strong>, GitLab, TFS.</li>
+<li>Разработка веб-сервисов и служб; <strong>SOA</strong>; разработка контроллеров <strong>ASP.NET</strong>.</li>
+<li>Отладка и доработка хранимых процедур <strong>MS SQL Server</strong>; SQL-скрипты для тестирования.</li>
+<li>Проект на стадии поддержки и развития (приложению ~6 лет на момент работы).</li>
+</ul></div>
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-date">Сен 2017 &mdash; Мар 2020</div>
-            <div class="timeline-title">Ведущий .NET-разработчик</div>
-            <div class="timeline-company">Газпром нефть &mdash; Цифровые решения</div>
-            <p class="timeline-desc">
-              Электронное хранение документов на IBM ECM. TWAIN, интеграция с SAP, вынос микросервисов из монолита. Отладка дампов памяти, .NET&nbsp;Reflection, COM&nbsp;interop, Rx.NET.
-            </p>
+            <div class="timeline-date">Сентябрь 2017 — март 2020 (2 года 7 месяцев)</div>
+            <div class="timeline-title">ведущий разработчик .NET</div>
+            <div class="timeline-company">Газпром нефть — Цифровые решения</div>
+            <div class="timeline-desc"><p><strong>Сфера:</strong> <strong>система электронного хранения документов (ЭХД)</strong> на базе <strong>IBM Document Manager</strong>; решение закрывало <strong>полный цикл</strong>: от <strong>сканирования первичной документации</strong> (бухгалтерские и смежные документы) — собственное ПО вокруг <strong>TWAIN</strong> и <strong>потоковых сканеров</strong> — до <strong>интеграции с SAP</strong> и контроля <strong>проведения документов</strong> в учётной системе.</p></div>
           </div>
-
         </div>
       </div>
     </section>
@@ -599,7 +521,7 @@
     <section id="documents">
       <div class="container">
         <h2 class="section-title">Документы</h2>
-        <p class="section-subtitle">Русские и английские версии собираются из одного репозитория (<code>src/</code> и <code>src-en/</code>). Ниже HTML, PDF и DOCX.</p>
+        <p class="section-subtitle">Русские и английские версии собираются из одного репозитория (<code>src/</code> и <code>src-en/</code>). Ниже HTML, PDF, DOCX и Markdown (для агентов).</p>
         <div class="docs-grid">
           <div class="doc-card">
             <h3>CV (полное, RU)</h3>
@@ -607,6 +529,7 @@
               <a href="/assets/html/cv.html">HTML</a>
               <a href="/cv.pdf">PDF</a>
               <a href="/cv.docx">DOCX</a>
+              <a href="/cv.md">MD</a>
             </div>
           </div>
           <div class="doc-card">
@@ -615,6 +538,7 @@
               <a href="/assets/html/resume.html">HTML</a>
               <a href="/resume.pdf">PDF</a>
               <a href="/resume.docx">DOCX</a>
+              <a href="/resume.md">MD</a>
             </div>
           </div>
           <div class="doc-card">
@@ -623,6 +547,7 @@
               <a href="/assets/html/resume-short.html">HTML</a>
               <a href="/resume-short.pdf">PDF</a>
               <a href="/resume-short.docx">DOCX</a>
+              <a href="/resume-short.md">MD</a>
             </div>
           </div>
           <div class="doc-card">
@@ -631,6 +556,7 @@
               <a href="/assets/html/cv-en.html">HTML</a>
               <a href="/cv-en.pdf">PDF</a>
               <a href="/cv-en.docx">DOCX</a>
+              <a href="/cv-en.md">MD</a>
             </div>
           </div>
           <div class="doc-card">
@@ -639,6 +565,7 @@
               <a href="/assets/html/resume-en.html">HTML</a>
               <a href="/resume-en.pdf">PDF</a>
               <a href="/resume-en.docx">DOCX</a>
+              <a href="/resume-en.md">MD</a>
             </div>
           </div>
         </div>

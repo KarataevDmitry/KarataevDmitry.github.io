@@ -77,10 +77,15 @@ systems. Full SDLC experience, refactoring and moving monoliths toward
 service architecture, introducing DI, unit tests, Agile practices
 (DoR/DoD/AC), documentation, and team knowledge bases.</p>
 <p>Alongside my main job I build an <strong>open-source ecosystem of
-developer tooling and BI platforms</strong>: <strong><a
+developer tooling and DSL platforms</strong>: <strong><a
+href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong>
+(declarative architecture <code>.as</code>/<code>.asproj</code>,
+dependency verification via ArchUnitNET/Roslyn, and Blazor portal),
+<strong><a
+href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong>
+(parametric F# DSL compiler &amp; parser kernel), <strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>
-(declarative BI platform and <code>.ds</code> DSL for operational
-dashboards), <strong><a
+(declarative BI platform and <code>.ds</code> DSL), <strong><a
 href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp</a></strong>
 (Cognitive Dev Platform — unified agent-IDE substrate with Roslyn, F#,
 DAP debugger, build, and memory), <strong><a
@@ -98,7 +103,7 @@ of daily practice and building custom agent infrastructure.</p>
 id="system-solutions-llc-nova-energies-llc-moscow-technical-expertise-support-backend-expert">System
 Solutions LLC / NOVA Energies LLC (Moscow) — Technical Expertise &amp;
 Support Backend Expert</h3>
-<p><em>September 2023 — present · remote</em></p>
+<p><em>September 2023 — December 2026 · remote</em></p>
 <p><strong>Energy sector</strong> · engineering data management systems;
 by task shape — <strong>comparable to Harvester and a corporate EDW web
 portal</strong> (collect, process, and publish data, EPC digital-twin
@@ -427,7 +432,8 @@ education</p>
 Entity Framework / EF Core, ADO.NET, LINQ, SQL, TypeScript / Python /
 Lua (tooling, Mathics3 CAS, and publishing pipelines)</p>
 <p><strong>Architecture and practices:</strong> microservices, SOA, REST
-API, GraphQL (HotChocolate), DSL and parser design (DashSpec
+API, GraphQL (HotChocolate), DSL and parser design (LangSpec
+<code>.lang</code>, ArchSpec <code>.as</code>, DashSpec
 <code>.ds</code>, command and keyboard notations), plugin architectures,
 WCF, SOLID, design patterns, DDD, feature-based architecture, dependency
 injection, unit / integration testing, Agile (DoR / DoD / AC), BPMN</p>
@@ -479,6 +485,14 @@ reusable building blocks so new tasks are faster and consistent.</li>
 <ul>
 <li>Organization: <strong><a
 href="https://github.com/AI-Guiders">AI-Guiders</a></strong></li>
+<li><strong><a
+href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong>
+&amp; <strong><a
+href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong>:
+declarative architecture specifications
+(<code>.as</code>/<code>.asproj</code>) on a parametric F# DSL compiler,
+dependency verification (<code>ArchUnitNET</code>, <code>Roslyn</code>),
+<code>asc</code> CLI, and Blazor/Mermaid portal.</li>
 <li><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>:
 declarative BI platform and <code>.ds</code> DSL on .NET 11 (C# 15 / F#
@@ -569,7 +583,9 @@ flowchart TB
 (platforms, DSL &amp; MCP)</h2>
 <p>Public GitHub repositories (<strong><a
 href="https://github.com/AI-Guiders">AI-Guiders</a></strong>
-organization) — the <strong>DashSpec</strong> declarative BI platform,
+organization) — the <strong>ArchSpec</strong> architecture verification
+platform, <strong>LangSpec</strong> DSL compiler &amp; parser kernel,
+<strong>DashSpec</strong> declarative BI platform,
 <strong>CdpMcp</strong> agent-IDE substrate, <strong>Guiders .NET
 Platform</strong> libraries, and specialized <strong>Model Context
 Protocol</strong> (MCP) servers that give AI assistants access to
@@ -578,6 +594,72 @@ text alone.</p>
 <p>Card schema (Purpose / Motivation / Vision and agent hints): <a
 href="src-en/open-projects/README.md">src-en/open-projects/README.md</a>.</p>
 <ul>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong> —
+declarative architecture specification DSL (<code>.as</code> /
+<code>.asproj</code>) and dependency verification platform on
+<strong>.NET 11 (C# 15 / F# 11)</strong> built on top of the
+<strong>LangSpec</strong> compiler kernel: layers, boundaries
+(<code>allow</code>/<code>deny</code>, <code>default=deny</code>),
+palettes, and interactive boards (<code>module archboard</code>,
+<code>module interaction</code>) → verification engines over compiled
+assemblies and source code (<strong>ArchUnitNET</strong>,
+<strong>Roslyn</strong>), CLI (<code>asc check</code>), and an
+interactive Blazor portal with Mermaid/ELK visualization
+(<code>ArchSpec.Host</code>, <code>ArchSpec.Plugin.Viz.Mermaid</code>,
+F# <code>ArchSpec.Modeling</code>). <strong>Why:</strong> enforce
+architectural invariants in CI/CLI and inspect live dependency slices
+instead of stale diagrams.</p>
+<ul>
+<li><strong>Purpose:</strong> separate declarative architecture policy
+and verification (<code>.as</code> + engines + Blazor portal) from BI
+(<code>DashSpec</code>) and the generic grammar compiler
+(<code>LangSpec</code>).</li>
+<li><strong>Motivation:</strong> static architecture diagrams drift from
+reality; a single spec in Git should both verify the actual codebase
+(<code>Roslyn</code> / <code>ArchUnitNET</code>) and drive live visual
+slices.</li>
+<li><strong>Vision:</strong> modular <code>EaP</code> microkernel
+(<code>ArchSpec.Abstractions</code>, F# <code>ArchSpec.Modeling</code>,
+<code>ArchSpec.Viz</code>, <code>ArchSpec.Composition</code>,
+<code>ArchSpec.Surface.Blazor</code>) with pluggable engines, widgets,
+and renderers.</li>
+<li><strong>Scope:</strong> F# slicing domain
+(<code>SliceModel.fs</code>), <code>ArchboardSpec</code> /
+<code>ArchitecturePolicy</code>, <code>ArchUnitNet</code> and
+<code>Roslyn</code> engines, <code>asc</code> CLI, Blazor/Mermaid
+portal.</li>
+<li><strong>Non-goals:</strong> BI dashboards and SQL connectors
+(<code>DashSpec</code>).</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong> —
+parametric, domain-neutral F# DSL compiler and parser kernel on
+<strong>.NET 11 (F# 11)</strong>: accepts a declarative alphabet and
+subgrammar specification (<code>.lang</code>) and provides lexing,
+parsing, AST, round-trip printing (<code>AstPrinter</code>), type
+checking, <code>WiringGraph</code> / <code>FlowGraph</code>, and an LSP
+bridge (<code>LanguageServerBridge</code>). <strong>Why:</strong> build
+external DSLs (<code>ArchSpec</code>, etc.) declaratively on a single
+verified core without duplicating parsers or formatters.</p>
+<ul>
+<li><strong>Purpose:</strong> isolate the pure DSL compiler kernel as a
+standalone reusable package with zero domain nouns inside.</li>
+<li><strong>Motivation:</strong> avoid duplicating lexers, ASTs, wiring
+graphs, and LSP bridges across DSL projects while enforcing strict
+text-boundary and domain-neutrality invariants
+(<code>TextBoundaryInvariantTests</code>).</li>
+<li><strong>Vision:</strong> a declarative language pipeline
+(<code>.lang</code>) where new modules and subgrammars plug in via
+specification rather than parser forks.</li>
+<li><strong>Scope:</strong>
+<code>AIGuiders.Platform.Modeling.Language.Parse</code>,
+<code>SubgrammarRegistry</code>, <code>AstPrinter</code>,
+<code>WiringGraphBuilder</code>, core stdlib, 43+ unit/property
+tests.</li>
+<li><strong>Non-goals:</strong> domain-specific semantics and execution
+engines (handled by <code>ArchSpec</code> and other consumers).</li>
+</ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
 declarative BI platform and domain-specific language (<code>.ds</code>)

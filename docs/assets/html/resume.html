@@ -70,10 +70,15 @@ href="https://karataevdmitry.github.io">Сайт</a></p>
 сервисной архитектуре, внедрения DI, unit-тестов, Agile-практик
 (DoR/DoD/AC), документации и баз знаний.</p>
 <p>Параллельно с основной работой развиваю <strong>открытую экосистему
-инструментов разработки и BI-платформ</strong>: <strong><a
+инструментов разработки и DSL-платформ</strong>: <strong><a
+href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong>
+(декларативная архитектура <code>.as</code>/<code>.asproj</code>,
+верификация зависимостей через ArchUnitNET/Roslyn и Blazor-портал),
+<strong><a
+href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong>
+(параметрическое F#-ядро компилятора и парсера DSL), <strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong>
-(декларативная BI-платформа и DSL <code>.ds</code> для операционных
-дашбордов), <strong><a
+(декларативная BI-платформа и DSL <code>.ds</code>), <strong><a
 href="https://github.com/AI-Guiders/cdp-mcp">CdpMcp</a></strong>
 (Cognitive Dev Platform — агентная IDE-подложка с Roslyn, F#,
 DAP-отладчиком, сборкой и памятью), <strong><a
@@ -93,7 +98,7 @@ Reflection).</p>
 id="ооо-системные-решения-ооо-нова-энерджис-москва-эксперт-по-технической-экспертизе-и-поддержке-бэкенда">ООО
 «СИСТЕМНЫЕ РЕШЕНИЯ» / ООО «НОВА ЭНЕРДЖИС» (Москва) — эксперт по
 технической экспертизе и поддержке бэкенда</h3>
-<p><em>Сентябрь 2023 — настоящее время · удалённо</em></p>
+<p><em>Сентябрь 2023 — декабрь 2026 · удалённо</em></p>
 <p><strong>Энергетика</strong> · системы управления инженерными данными;
 по типу задач — <strong>сопоставимо с опытом контура Harvester и
 корпоративного веб-портала EDW</strong> (сбор, обработка и публикация
@@ -461,7 +466,8 @@ ASP.NET Core, ASP.NET MVC, Blazor WebAssembly, Avalonia UI, Entity
 Framework / EF Core, ADO.NET, LINQ, SQL, TypeScript / Python / Lua
 (инструментарий, CAS Mathics3 и конвейеры сборки)</p>
 <p><strong>Архитектура и практики:</strong> микросервисы, SOA, REST API,
-GraphQL (HotChocolate), разработка DSL и парсеров (DashSpec
+GraphQL (HotChocolate), разработка DSL и парсеров (LangSpec
+<code>.lang</code>, ArchSpec <code>.as</code>, DashSpec
 <code>.ds</code>, нотации команд и клавиш), плагинные архитектуры, WCF,
 SOLID, Design Patterns, DDD, feature-based архитектура, Dependency
 Injection, unit / integration тестирование, Agile (DoR / DoD / AC),
@@ -489,6 +495,8 @@ B2</strong> (средне-продвинутый)</p>
 (платформы, DSL и MCP)</h2>
 <p>Публичные репозитории на GitHub (организация <strong><a
 href="https://github.com/AI-Guiders">AI-Guiders</a></strong>) —
+платформа архитектурных спецификаций <strong>ArchSpec</strong>,
+параметрическое ядро компилятора <strong>LangSpec</strong>,
 декларативная BI-платформа <strong>DashSpec</strong>, агентная
 IDE-подложка <strong>CdpMcp</strong>, линейка библиотек <strong>Guiders
 .NET Platform</strong> и специализированные серверы <strong>Model
@@ -498,6 +506,71 @@ Context Protocol</strong> (MCP), дающие ИИ-ассистенту дост
 агента): <a
 href="src/open-projects/README.md">src/open-projects/README.md</a>.</p>
 <ul>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong> —
+декларативный язык архитектурных спецификаций (<code>.as</code> /
+<code>.asproj</code>) и платформа верификации зависимостей на
+<strong>.NET 11 (C# 15 / F# 11)</strong> поверх языкового ядра
+<strong>LangSpec</strong>: описание слоёв, границ
+(<code>allow</code>/<code>deny</code>, <code>default=deny</code>),
+палитр и досок (<code>module archboard</code>,
+<code>module interaction</code>) → движки проверки скомпилированных
+сборок и исходников (<strong>ArchUnitNET</strong>,
+<strong>Roslyn</strong>), CLI (<code>asc check</code>) и интерактивный
+Blazor-портал с Mermaid/ELK-визуализацией (<code>ArchSpec.Host</code>,
+<code>ArchSpec.Plugin.Viz.Mermaid</code>, F#
+<code>ArchSpec.Modeling</code>). <strong>Зачем:</strong> проверять
+архитектурные инварианты в CI/CLI и видеть живые срезы графа
+зависимостей вместо устаревших схем.</p>
+<ul>
+<li><strong>Purpose:</strong> отделить декларативную архитектурную
+политику и её верификацию (<code>.as</code> + движки + Blazor-портал) от
+BI-слоя (<code>DashSpec</code>) и общего компилятора грамматик
+(<code>LangSpec</code>).</li>
+<li><strong>Motivation:</strong> архитектурные схемы в документах быстро
+устаревают; нужна единая спека в Git, которая одновременно валидирует
+реальный код (<code>Roslyn</code> / <code>ArchUnitNET</code>) и строит
+интерактивную визуализацию.</li>
+<li><strong>Vision:</strong> расширяемое <code>EaP</code>-микроядро
+(<code>ArchSpec.Abstractions</code>, <code>ArchSpec.Modeling</code> на
+F#, <code>ArchSpec.Viz</code>, <code>ArchSpec.Composition</code>,
+<code>ArchSpec.Surface.Blazor</code>) с подключаемыми движками,
+виджетами и визуализаторами.</li>
+<li><strong>Scope:</strong> F#-модель срезов
+(<code>SliceModel.fs</code>), проекторы <code>ArchboardSpec</code> /
+<code>ArchitecturePolicy</code>, движки <code>ArchUnitNet</code> и
+<code>Roslyn</code>, <code>asc</code> CLI, Blazor/Mermaid-портал.</li>
+<li><strong>Non-goals:</strong> BI-дашборды и SQL-коннекторы
+(<code>DashSpec</code>).</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/lang-spec">LangSpec</a></strong> —
+параметрическое доменно-нейтральное F#-ядро компилятора и парсера DSL на
+<strong>.NET 11 (F# 11)</strong>: принимает декларативное описание
+алфавита и субграмматики (<code>.lang</code>) и обеспечивает лексинг,
+синтаксический разбор, AST, round-trip печать (<code>AstPrinter</code>),
+типизацию, <code>WiringGraph</code> / <code>FlowGraph</code> и мост к
+LSP (<code>LanguageServerBridge</code>). <strong>Зачем:</strong> строить
+внешние DSL (<code>ArchSpec</code> и др.) декларативно поверх единого
+проверенного ядра без дублирования парсеров и форматоров.</p>
+<ul>
+<li><strong>Purpose:</strong> выделить чистое языковое ядро компилятора
+в самостоятельный переиспользуемый пакет без предметной привязки.</li>
+<li><strong>Motivation:</strong> не копировать лексеры, AST, графы
+связей и LSP-мосты между разными DSL-проектами и гарантировать
+отсутствие доменных утечек в ядре
+(<code>TextBoundaryInvariantTests</code>).</li>
+<li><strong>Vision:</strong> декларативный языковой конвейер
+(<code>.lang</code>), где новые модули и субграмматики подключаются
+конфигурацией без правки парсера.</li>
+<li><strong>Scope:</strong>
+<code>AIGuiders.Platform.Modeling.Language.Parse</code>,
+<code>SubgrammarRegistry</code>, <code>AstPrinter</code>,
+<code>WiringGraphBuilder</code>, базовая stdlib, 43+
+unit/property-теста.</li>
+<li><strong>Non-goals:</strong> конкретные предметные семантики и движки
+исполнения (живут в <code>ArchSpec</code> и др. потребителях).</li>
+</ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —
 декларативная BI-платформа и предметно-ориентированный язык
