@@ -507,6 +507,41 @@ Context Protocol</strong> (MCP), дающие ИИ-ассистенту дост
 href="src/open-projects/README.md">src/open-projects/README.md</a>.</p>
 <ul>
 <li><p><strong><a
+href="https://github.com/xoofx/markdig/pull/1003">Вклад в Open Source:
+Markdig &amp; Mathics3</a></strong> — принятые PR в инфраструктурные
+открытые проекты:</p>
+<ul>
+<li><p><strong><a
+href="https://github.com/xoofx/markdig"><code>xoofx/markdig</code></a></strong>
+(базовый Markdown-парсер .NET): <a
+href="https://github.com/xoofx/markdig/pull/1003"><code>PR #1003</code></a>
+(merged, в релизе <code>1.7.1</code>) — исправление потери
+<code>LinesAfter</code> trivia при закрытии GFM pipe-таблиц; <a
+href="https://github.com/xoofx/markdig/pull/1014"><code>PR #1014</code></a>
+(open) — lossless <code>RoundtripTableRenderer</code> и сохранение
+trivia ячеек в <code>GfmPipeTableParser</code>; <a
+href="https://github.com/xoofx/markdig/pull/1015"><code>PR #1015</code></a>
+(open) — разблокировка теста <code>ListUnorderedLooseTop</code> по
+спецификации CommonMark.</p></li>
+<li><p><strong><a
+href="https://github.com/Mathics3/Mathics3-scanner"><code>Mathics3</code></a></strong>
+(открытая система компьютерной алгебры на Python): <a
+href="https://github.com/Mathics3/Mathics3-scanner/pull/186"><code>PR #186</code></a>
+(merged) — архитектурные ADR по нормализации escape-последовательностей,
+<code>TokenTag(StrEnum)</code> и итерируемому токенизатору; <a
+href="https://github.com/Mathics3/mathics-core/issues/2152"><code>mathics-core#2152</code></a>
+(RFC) — разделение текстового слоя и графа выражений.</p></li>
+<li><p><strong>Purpose:</strong> закрывать реальные дефекты AST/trivia и
+архитектуры парсеров непосредственно в апстриме, а не копить локальные
+обходы.</p></li>
+<li><p><strong>Motivation:</strong> подтверждённое независимыми
+мейнтейнерами качество инженерной диагностики, работы с чужим сложным
+кодом и покрытия граничных случаев тестами.</p></li>
+<li><p><strong>Scope:</strong> AST trivia (<code>BlockProcessor</code> /
+<code>GfmPipeTableParser</code>), lossless round-trip рендеринг,
+архитектура лексеров и границ текст/граф.</p></li>
+</ul></li>
+<li><p><strong><a
 href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong> —
 декларативный язык архитектурных спецификаций (<code>.as</code> /
 <code>.asproj</code>) и платформа верификации зависимостей на
@@ -570,6 +605,29 @@ LSP (<code>LanguageServerBridge</code>). <strong>Зачем:</strong> строи
 unit/property-теста.</li>
 <li><strong>Non-goals:</strong> конкретные предметные семантики и движки
 исполнения (живут в <code>ArchSpec</code> и др. потребителях).</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/open-knowledge-format">OpenKnowledgeFormat</a></strong>
+— .NET-библиотека стандарта OKF v0.3 на базе унифицированного
+<strong>Markdig AST</strong> (lossless round-trip с trivia) и
+<strong>SharpYaml</strong> (YAML 1.2 Core Schema): чтение/запись
+концептов, профили валидации (<code>BundleValidator</code>), автосборка
+оглавлений (<code>BundleIndex</code>) и граф зависимостей
+(<code>ConceptGraph</code> с топосортировкой Кана и проверкой
+циклов).</p>
+<ul>
+<li><strong>Purpose:</strong> дать единый машино- и человекочитаемый
+формат для инженерных и научных баз знаний без потери
+форматирования.</li>
+<li><strong>Motivation:</strong> отделить канонические данные, профили
+метаданных и проверку целостности от конкретного генератора сайта или
+IDE.</li>
+<li><strong>Scope:</strong> <code>ConceptDocument</code>,
+<code>BundleValidator</code>, <code>KnowledgeProfile</code>,
+<code>BundleIndex</code>, <code>ConceptGraph</code>, интеграция с
+<code>Markdig 1.7.1</code> и DI.</li>
+<li><strong>Non-goals:</strong> привязка к конкретной предметной области
+или веб-движку (профили задаются извне).</li>
 </ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —

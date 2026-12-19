@@ -464,6 +464,42 @@ text alone.</p>
 href="src-en/open-projects/README.md">src-en/open-projects/README.md</a>.</p>
 <ul>
 <li><p><strong><a
+href="https://github.com/xoofx/markdig/pull/1003">Upstream Open-Source
+Contributions: Markdig &amp; Mathics3</a></strong> — accepted PRs in
+widely used open-source infrastructure:</p>
+<ul>
+<li><p><strong><a
+href="https://github.com/xoofx/markdig"><code>xoofx/markdig</code></a></strong>
+(core .NET Markdown parser): <a
+href="https://github.com/xoofx/markdig/pull/1003"><code>PR #1003</code></a>
+(merged, shipped in <code>1.7.1</code>) — fixed
+<code>GfmPipeTableParser</code> dropping <code>LinesAfter</code> trivia
+on close; <a
+href="https://github.com/xoofx/markdig/pull/1014"><code>PR #1014</code></a>
+(open) — lossless <code>RoundtripTableRenderer</code> and cell/delimiter
+trivia preservation; <a
+href="https://github.com/xoofx/markdig/pull/1015"><code>PR #1015</code></a>
+(open) — enabled <code>ListUnorderedLooseTop</code> per CommonMark
+spec.</p></li>
+<li><p><strong><a
+href="https://github.com/Mathics3/Mathics3-scanner"><code>Mathics3</code></a></strong>
+(open-source Python CAS): <a
+href="https://github.com/Mathics3/Mathics3-scanner/pull/186"><code>PR #186</code></a>
+(merged) — ADRs for escape normalization,
+<code>TokenTag(StrEnum)</code>, and iterable tokeniser; <a
+href="https://github.com/Mathics3/mathics-core/issues/2152"><code>mathics-core#2152</code></a>
+(RFC) — enforcing the text/graph boundary.</p></li>
+<li><p><strong>Purpose:</strong> fix parser/AST defects and
+architectural boundaries directly upstream rather than maintaining local
+workarounds.</p></li>
+<li><p><strong>Motivation:</strong> independent maintainer-reviewed
+proof of root-cause analysis, navigating unfamiliar codebases, and
+thorough edge-case testing.</p></li>
+<li><p><strong>Scope:</strong> AST trivia (<code>BlockProcessor</code> /
+<code>GfmPipeTableParser</code>), lossless round-trip rendering, lexer
+and text/graph boundary design.</p></li>
+</ul></li>
+<li><p><strong><a
 href="https://github.com/AI-Guiders/arch-spec">ArchSpec</a></strong> —
 declarative architecture specification DSL (<code>.as</code> /
 <code>.asproj</code>) and dependency verification platform on
@@ -528,6 +564,29 @@ specification rather than parser forks.</li>
 tests.</li>
 <li><strong>Non-goals:</strong> domain-specific semantics and execution
 engines (handled by <code>ArchSpec</code> and other consumers).</li>
+</ul></li>
+<li><p><strong><a
+href="https://github.com/AI-Guiders/open-knowledge-format">OpenKnowledgeFormat</a></strong>
+— .NET library for the OKF v0.3 standard built on a unified
+<strong>Markdig AST</strong> (lossless trivia round-trip) and
+<strong>SharpYaml</strong> (YAML 1.2 Core Schema): concept I/O,
+extensible validation profiles (<code>BundleValidator</code>), index
+generation (<code>BundleIndex</code>), and dependency DAGs
+(<code>ConceptGraph</code> with Kahn topological sort and cycle
+detection).</p>
+<ul>
+<li><strong>Purpose:</strong> provide a single machine- and
+human-readable knowledge-bundle format without losing source
+formatting.</li>
+<li><strong>Motivation:</strong> decouple canonical data, metadata
+profiles, and integrity checks from any specific site generator or
+IDE.</li>
+<li><strong>Scope:</strong> <code>ConceptDocument</code>,
+<code>BundleValidator</code>, <code>KnowledgeProfile</code>,
+<code>BundleIndex</code>, <code>ConceptGraph</code>,
+<code>Markdig 1.7.1</code> and DI integration.</li>
+<li><strong>Non-goals:</strong> hardcoding domain nouns or web engines
+(profiles are supplied externally).</li>
 </ul></li>
 <li><p><strong><a
 href="https://github.com/AI-Guiders/dash-spec">DashSpec</a></strong> —

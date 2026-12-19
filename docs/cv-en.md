@@ -274,6 +274,14 @@ Public GitHub repositories (**[AI-Guiders](https://github.com/AI-Guiders)** orga
 
 Card schema (Purpose / Motivation / Vision and agent hints): [src-en/open-projects/README.md](src-en/open-projects/README.md).
 
+- **[Upstream Open-Source Contributions: Markdig & Mathics3](https://github.com/xoofx/markdig/pull/1003)** — accepted PRs in widely used open-source infrastructure:
+  - **[`xoofx/markdig`](https://github.com/xoofx/markdig)** (core .NET Markdown parser): [`PR #1003`](https://github.com/xoofx/markdig/pull/1003) (merged, shipped in `1.7.1`) — fixed `GfmPipeTableParser` dropping `LinesAfter` trivia on close; [`PR #1014`](https://github.com/xoofx/markdig/pull/1014) (open) — lossless `RoundtripTableRenderer` and cell/delimiter trivia preservation; [`PR #1015`](https://github.com/xoofx/markdig/pull/1015) (open) — enabled `ListUnorderedLooseTop` per CommonMark spec.
+  - **[`Mathics3`](https://github.com/Mathics3/Mathics3-scanner)** (open-source Python CAS): [`PR #186`](https://github.com/Mathics3/Mathics3-scanner/pull/186) (merged) — ADRs for escape normalization, `TokenTag(StrEnum)`, and iterable tokeniser; [`mathics-core#2152`](https://github.com/Mathics3/mathics-core/issues/2152) (RFC) — enforcing the text/graph boundary.
+
+  - **Purpose:** fix parser/AST defects and architectural boundaries directly upstream rather than maintaining local workarounds.
+  - **Motivation:** independent maintainer-reviewed proof of root-cause analysis, navigating unfamiliar codebases, and thorough edge-case testing.
+  - **Scope:** AST trivia (`BlockProcessor` / `GfmPipeTableParser`), lossless round-trip rendering, lexer and text/graph boundary design.
+
 - **[ArchSpec](https://github.com/AI-Guiders/arch-spec)** — declarative architecture specification DSL (`.as` / `.asproj`) and dependency verification platform on **.NET 11 (C# 15 / F# 11)** built on top of the **LangSpec** compiler kernel: layers, boundaries (`allow`/`deny`, `default=deny`), palettes, and interactive boards (`module archboard`, `module interaction`) → verification engines over compiled assemblies and source code (**ArchUnitNET**, **Roslyn**), CLI (`asc check`), and an interactive Blazor portal with Mermaid/ELK visualization (`ArchSpec.Host`, `ArchSpec.Plugin.Viz.Mermaid`, F# `ArchSpec.Modeling`). **Why:** enforce architectural invariants in CI/CLI and inspect live dependency slices instead of stale diagrams.
 
   - **Purpose:** separate declarative architecture policy and verification (`.as` + engines + Blazor portal) from BI (`DashSpec`) and the generic grammar compiler (`LangSpec`).
@@ -289,6 +297,13 @@ Card schema (Purpose / Motivation / Vision and agent hints): [src-en/open-projec
   - **Vision:** a declarative language pipeline (`.lang`) where new modules and subgrammars plug in via specification rather than parser forks.
   - **Scope:** `AIGuiders.Platform.Modeling.Language.Parse`, `SubgrammarRegistry`, `AstPrinter`, `WiringGraphBuilder`, core stdlib, 43+ unit/property tests.
   - **Non-goals:** domain-specific semantics and execution engines (handled by `ArchSpec` and other consumers).
+
+- **[OpenKnowledgeFormat](https://github.com/AI-Guiders/open-knowledge-format)** — .NET library for the OKF v0.3 standard built on a unified **Markdig AST** (lossless trivia round-trip) and **SharpYaml** (YAML 1.2 Core Schema): concept I/O, extensible validation profiles (`BundleValidator`), index generation (`BundleIndex`), and dependency DAGs (`ConceptGraph` with Kahn topological sort and cycle detection).
+
+  - **Purpose:** provide a single machine- and human-readable knowledge-bundle format without losing source formatting.
+  - **Motivation:** decouple canonical data, metadata profiles, and integrity checks from any specific site generator or IDE.
+  - **Scope:** `ConceptDocument`, `BundleValidator`, `KnowledgeProfile`, `BundleIndex`, `ConceptGraph`, `Markdig 1.7.1` and DI integration.
+  - **Non-goals:** hardcoding domain nouns or web engines (profiles are supplied externally).
 
 - **[DashSpec](https://github.com/AI-Guiders/dash-spec)** — declarative BI platform and domain-specific language (`.ds`) on **.NET 11 (C# 15 / F# 11)** for operational dashboards: plain-text specs in Git → F# parser and compiler (`DashSpec.Modeling.Parse`, `DashSpec.Execution.Compilation`) → presentation surfaces (`DashSpec.Host`, `DashSpec.Surface.Blazor`, `DashSpec.LanguageServer` LSP) and modular plugins (`DashSpec.Plugin.Studio`, `DashSpec.Plugin.Commands`, `DashSpec.Plugin.Export`, `ECharts` / `Radzen` / `SelfMade` visualization stacks). **Why:** author, review, and version dashboards, cross-filters, schemas, and report catalogs as typed code in Git without coupling the core engine to a specific database.
 

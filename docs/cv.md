@@ -274,6 +274,14 @@ flowchart TB
 
 Схема карточек (Purpose / Motivation / Vision и подсказки для агента): [src/open-projects/README.md](src/open-projects/README.md).
 
+- **[Вклад в Open Source: Markdig & Mathics3](https://github.com/xoofx/markdig/pull/1003)** — принятые PR в инфраструктурные открытые проекты:
+  - **[`xoofx/markdig`](https://github.com/xoofx/markdig)** (базовый Markdown-парсер .NET): [`PR #1003`](https://github.com/xoofx/markdig/pull/1003) (merged, в релизе `1.7.1`) — исправление потери `LinesAfter` trivia при закрытии GFM pipe-таблиц; [`PR #1014`](https://github.com/xoofx/markdig/pull/1014) (open) — lossless `RoundtripTableRenderer` и сохранение trivia ячеек в `GfmPipeTableParser`; [`PR #1015`](https://github.com/xoofx/markdig/pull/1015) (open) — разблокировка теста `ListUnorderedLooseTop` по спецификации CommonMark.
+  - **[`Mathics3`](https://github.com/Mathics3/Mathics3-scanner)** (открытая система компьютерной алгебры на Python): [`PR #186`](https://github.com/Mathics3/Mathics3-scanner/pull/186) (merged) — архитектурные ADR по нормализации escape-последовательностей, `TokenTag(StrEnum)` и итерируемому токенизатору; [`mathics-core#2152`](https://github.com/Mathics3/mathics-core/issues/2152) (RFC) — разделение текстового слоя и графа выражений.
+
+  - **Purpose:** закрывать реальные дефекты AST/trivia и архитектуры парсеров непосредственно в апстриме, а не копить локальные обходы.
+  - **Motivation:** подтверждённое независимыми мейнтейнерами качество инженерной диагностики, работы с чужим сложным кодом и покрытия граничных случаев тестами.
+  - **Scope:** AST trivia (`BlockProcessor` / `GfmPipeTableParser`), lossless round-trip рендеринг, архитектура лексеров и границ текст/граф.
+
 - **[ArchSpec](https://github.com/AI-Guiders/arch-spec)** — декларативный язык архитектурных спецификаций (`.as` / `.asproj`) и платформа верификации зависимостей на **.NET 11 (C# 15 / F# 11)** поверх языкового ядра **LangSpec**: описание слоёв, границ (`allow`/`deny`, `default=deny`), палитр и досок (`module archboard`, `module interaction`) → движки проверки скомпилированных сборок и исходников (**ArchUnitNET**, **Roslyn**), CLI (`asc check`) и интерактивный Blazor-портал с Mermaid/ELK-визуализацией (`ArchSpec.Host`, `ArchSpec.Plugin.Viz.Mermaid`, F# `ArchSpec.Modeling`). **Зачем:** проверять архитектурные инварианты в CI/CLI и видеть живые срезы графа зависимостей вместо устаревших схем.
 
   - **Purpose:** отделить декларативную архитектурную политику и её верификацию (`.as` + движки + Blazor-портал) от BI-слоя (`DashSpec`) и общего компилятора грамматик (`LangSpec`).
@@ -289,6 +297,13 @@ flowchart TB
   - **Vision:** декларативный языковой конвейер (`.lang`), где новые модули и субграмматики подключаются конфигурацией без правки парсера.
   - **Scope:** `AIGuiders.Platform.Modeling.Language.Parse`, `SubgrammarRegistry`, `AstPrinter`, `WiringGraphBuilder`, базовая stdlib, 43+ unit/property-теста.
   - **Non-goals:** конкретные предметные семантики и движки исполнения (живут в `ArchSpec` и др. потребителях).
+
+- **[OpenKnowledgeFormat](https://github.com/AI-Guiders/open-knowledge-format)** — .NET-библиотека стандарта OKF v0.3 на базе унифицированного **Markdig AST** (lossless round-trip с trivia) и **SharpYaml** (YAML 1.2 Core Schema): чтение/запись концептов, профили валидации (`BundleValidator`), автосборка оглавлений (`BundleIndex`) и граф зависимостей (`ConceptGraph` с топосортировкой Кана и проверкой циклов).
+
+  - **Purpose:** дать единый машино- и человекочитаемый формат для инженерных и научных баз знаний без потери форматирования.
+  - **Motivation:** отделить канонические данные, профили метаданных и проверку целостности от конкретного генератора сайта или IDE.
+  - **Scope:** `ConceptDocument`, `BundleValidator`, `KnowledgeProfile`, `BundleIndex`, `ConceptGraph`, интеграция с `Markdig 1.7.1` и DI.
+  - **Non-goals:** привязка к конкретной предметной области или веб-движку (профили задаются извне).
 
 - **[DashSpec](https://github.com/AI-Guiders/dash-spec)** — декларативная BI-платформа и предметно-ориентированный язык (`.ds`) на **.NET 11 (C# 15 / F# 11)** для операционных дашбордов: текстовые спецификации в Git → F#-парсер и компилятор (`DashSpec.Modeling.Parse`, `DashSpec.Execution.Compilation`) → поверхности отображения (`DashSpec.Host`, `DashSpec.Surface.Blazor`, LSP-сервер `DashSpec.LanguageServer`) и подключаемые плагины (`DashSpec.Plugin.Studio`, `DashSpec.Plugin.Commands`, `DashSpec.Plugin.Export`, стеки визуализации `ECharts` / `Radzen` / `SelfMade`). **Зачем:** хранить и ревьюить дашборды, кросс-фильтры, схемы и каталоги отчётов как типизированный код в Git без привязки ядра к конкретной СУБД.
 
